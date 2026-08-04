@@ -1,0 +1,3245 @@
+.cloud{
+    position:absolute;
+    background:#fff;
+    border-radius:100px;
+    opacity:.99;
+    box-shadow:0 2px 12px rgba(255,255,255,.6);
+    z-index:1;
+}
+
+.cloud::before,
+.cloud::after{
+    content:"";
+    position:absolute;
+    background:#fff;
+    border-radius:50%;
+}
+
+.cloud::before{
+    width:60%;
+    height:120%;
+    left:18%;
+    top:-60%;
+}
+/* =========================================
+   REWARD PRODUCT SELLER ACCORDION
+========================================= */
+
+.rewardProductItem{
+  width:100%;
+  min-width:0;
+  position:relative;
+  align-self:start;
+}
+
+
+/* Keep normal product card clickable */
+
+.rewardProductCard{
+  width:100%;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+
+
+/* Seller details hint */
+
+.rewardSellerHint{
+  width:100%;
+  margin-top:8px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+
+  padding-top:7px;
+
+  border-top:1px solid #eeeeee;
+
+  color:#555;
+
+  font-size:10px;
+  font-weight:700;
+}
+
+.rewardSellerHint i{
+  font-size:10px;
+  color:#777;
+
+  transition:
+    transform .28s ease;
+}
+
+
+/* Hidden seller-details area */
+
+.rewardSellerDetails{
+  width:100%;
+
+  display:grid;
+  grid-template-rows:0fr;
+
+  opacity:0;
+
+  transition:
+    grid-template-rows .32s ease,
+    opacity .25s ease;
+}
+
+.rewardSellerDetailsInner{
+  min-height:0;
+  overflow:hidden;
+
+  background:#f8f9fa;
+
+  border-radius:0 0 12px 12px;
+}
+
+
+/* Open state */
+
+.rewardProductItem.sellerOpen
+.rewardSellerDetails{
+  grid-template-rows:1fr;
+  opacity:1;
+}
+
+.rewardProductItem.sellerOpen
+.rewardSellerDetailsInner{
+  padding:12px 10px;
+  margin-top:6px;
+
+  border:1px solid #ededed;
+}
+
+.rewardProductItem.sellerOpen
+.rewardSellerHint i{
+  transform:rotate(180deg);
+}
+
+
+/* Seller heading */
+
+.rewardSellerTitle{
+  margin-bottom:10px;
+
+  font-size:13px;
+  font-weight:800;
+
+  color:#111;
+}
+
+
+/* Seller information rows */
+
+.rewardSellerRow{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+
+  padding:8px 0;
+
+  border-bottom:1px solid #e8e8e8;
+}
+
+.rewardSellerRow:last-child{
+  border-bottom:none;
+}
+
+.rewardSellerRow span{
+  color:#777;
+
+  font-size:9px;
+  font-weight:600;
+}
+
+.rewardSellerRow strong{
+  color:#222;
+
+  font-size:10px;
+  font-weight:700;
+  line-height:1.4;
+
+  overflow-wrap:anywhere;
+}
+.cloud::after{
+    width:42%;
+    height:90%;
+    right:12%;
+    top:-40%;
+}
+
+/* Cloud Positions */
+
+.c1{
+    width:90px;
+    height:28px;
+    top:70px;
+    left:30px;
+}
+
+.c2{
+    width:65px;
+    height:20px;
+    top:110px;
+    left:170px;
+    opacity:.55;
+}
+
+.c3{
+    width:105px;
+    height:32px;
+    top:80px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+.c4{
+    width:60px;
+    height:18px;
+    top:55px;
+    right:150px;
+    opacity:.55;
+}
+
+.c5{
+    width:90px;
+    height:28px;
+    top:105px;
+    right:35px;
+}
+
+.c6{
+    width:45px;
+    height:15px;
+    top:150px;
+    right:230px;
+    opacity:.45;
+}
+/* ================= CONTENT ================= */
+
+.container{
+    position:relative;
+    margin-top:80px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:16px;
+    z-index:100;
+}
+
+.leftSide{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+}
+
+.logois{
+    font-family:'Bungee',sans-serif;
+    font-size:40px;
+    color:#11d957;
+    letter-spacing:2px;
+    margin-bottom:-6px;
+    user-select:none;
+}
+
+.tagline{
+    font-family:'Poppins',sans-serif;
+    font-size:12px;
+    color:#555;
+    font-weight:500;
+    letter-spacing:.5px;
+    margin-left:8px;   /* Move slightly to the right */
+}
+
+.vLine{
+    width:1px;
+    height:50px;
+    background:#d8d8d8;
+    border-radius:999px;
+    transform:translateY(5px);
+}
+.rightSide{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.rightSide img{
+    width:50px;
+    height:50px;
+    object-fit:contain;
+}
+
+.logo{
+    font-family:'Bungee',sans-serif;
+    font-size:40px;
+    color:#11d957;
+    letter-spacing:2px;
+    margin-bottom:-6px;
+    user-select:none;
+}
+.heroImage{
+    position:absolute;
+    top:160px;
+    left:0;
+    width:100%;
+    height:calc(100dvh - 160px); /* Taller image */
+    object-fit:contain;
+    object-position:left bottom;
+    z-index:10;
+}
+.poweredBy{
+    position:absolute;
+    top:150px;
+    left:50%;
+    transform:translateX(-50%);
+    text-align:center;
+
+    font-family:'Poppins',sans-serif;
+    font-size:10px;
+    color:#777;
+
+    z-index:100;
+}
+
+.poweredBy span{
+    display:block;
+    margin-top:2px;
+    font-size:11px;
+    font-weight:600;
+    color:#444;
+}
+#splashScreen{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:999;
+}
+#mainScreen{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+
+    background:linear-gradient(
+        to bottom,
+        #c6e9ca 0%,
+        #d3efd6 40%,
+        #def5e1 100%
+    );
+}
+
+.topLeaves{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:auto;
+    object-fit:cover;
+}
+.heroBanner{
+    position:absolute;
+    top:115px;          /* Below leaves */
+    left:0;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:10;
+}
+
+.iceCream{
+    width:200px;        /* Change size */
+    max-width:90%;
+    height:auto;
+    object-fit:contain;
+}
+.howCard{
+    position:absolute;
+
+    top:55%;   /* Was 50% */
+    left:50%;
+    transform:translate(-50%, -50%);
+
+    width:86%;
+    max-width:300px;
+
+    background:#f6f3d8;
+    border-radius:18px;
+    overflow:hidden;
+
+    box-shadow:0 8px 18px rgba(0,0,0,.12);
+    border:2px solid rgba(255,255,255,.8);
+
+    z-index:20;
+}
+
+/* Header */
+
+.howHeader{
+    background:#d7ecff;
+    text-align:center;
+    padding:10px 8px;
+
+    font-family:'Baloo 2',cursive;
+    font-size:20px;
+    font-weight:800;
+    color:#222;
+    letter-spacing:.5px;
+}
+
+/* Video */
+
+/* Video */
+
+.videoBox{
+    height:200px;   /* Increase this */
+    overflow:hidden;
+}
+
+.videoBox video{
+    width:100%;
+    height:100%;
+    object-fit:cover;   /* or contain */
+    display:block;
+}
+
+/* Footer */
+
+.howFooter{
+    background:#d7ecff;
+    padding:10px;
+    text-align:center;
+
+    font-family:'Poppins',sans-serif;
+    font-size:13px;
+    color:#222;
+}
+
+.proTip{
+    font-weight:800;
+}
+
+.tipText{
+    font-weight:400;
+}
+.playNowBtn{
+    position:absolute;
+    left:16px;
+    right:16px;
+    bottom:25px;
+
+    height:56px;
+
+    border:none;
+    border-radius:18px;
+
+    background:linear-gradient(180deg,#FFF8E8,#F4E7C6);
+
+    color:#5A4120;
+
+    font-family:'Poppins',sans-serif;
+    font-size:18px;
+    font-weight:700;
+    letter-spacing:.5px;
+
+    box-shadow:0 8px 18px rgba(0,0,0,.12);
+    border:1px solid #E8D8B5;
+
+    cursor:pointer;
+    z-index:20;
+    transition:.2s ease;
+}
+
+.playNowBtn:active{
+    transform:scale(.98);
+}
+
+#gameIntroScreen{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:linear-gradient(180deg,#2cc6ff 0%,#56d9ff 45%,#9eeeff 100%);
+  z-index:999999;
+  overflow:hidden;
+}
+
+.introStep{
+  display:none;
+  position:absolute;
+  inset:0;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+}
+
+.introStep.active{
+  display:flex;
+}
+
+/* CLOCK */
+.bigAlarm{
+  width:76px;
+  height:76px;
+  border:12px solid #02051a;
+  border-radius:50%;
+  background:#fff;
+  position:relative;
+  box-sizing:border-box;
+  animation:clockRotate .7s infinite ease-in-out;
+}
+
+.bigAlarm::before,
+.bigAlarm::after{
+  content:"";
+  position:absolute;
+  top:-36px;
+  width:36px;
+  height:23px;
+  background:#02051a;
+  border-radius:50px 50px 8px 8px;
+}
+
+.bigAlarm::before{
+  left:-24px;
+  transform:rotate(-25deg);
+}
+
+.bigAlarm::after{
+  right:-24px;
+  transform:rotate(25deg);
+}
+
+/* fixed hand inside clock */
+.clockHand{
+  position:absolute;
+  width:7px;
+  height:24px;
+  background:#02051a;
+  border-radius:20px;
+  top:12px;
+  left:50%;
+  transform-origin:50% 100%;
+  animation:handSpin .75s linear infinite;
+}
+
+@keyframes clockRotate{
+  0%,100%{
+    transform:rotate(-7deg) scale(.95);
+  }
+  50%{
+    transform:rotate(7deg) scale(1);
+  }
+}
+
+@keyframes handSpin{
+  from{
+    transform:translateX(-50%) rotate(0deg);
+  }
+  to{
+    transform:translateX(-50%) rotate(360deg);
+  }
+}
+
+/* YOU HAVE */
+.youHaveText{
+  color:#fff;
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:3px;
+  margin-bottom:16px;
+}
+
+/* 15 SEC PILL */
+.timePill{
+  background:#02051a;
+  color:#fff;
+  border-radius:60px;
+  padding:14px 30px;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  font-size:42px;
+  font-weight:900;
+}
+
+.pillClock{
+  width:50px;
+  height:50px;
+  background:#fff;
+  border-radius:50%;
+  position:relative;
+  overflow:hidden;
+}
+
+.pillHand{
+  position:absolute;
+  width:6px;
+  height:20px;
+  background:#02051a;
+  border-radius:20px;
+  top:8px;
+  left:50%;
+  transform-origin:50% 100%;
+  animation:handSpin .8s linear infinite;
+}
+
+/* COUNTDOWN */
+.screamText{
+  color:#fff;
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:3px;
+  margin-bottom:8px;
+}
+
+.countNumber{
+  color:#fff;
+  font-size:125px;
+  font-weight:900;
+  line-height:.9;
+}
+
+/* WELCOME */
+.welcomeText{
+  color:#fff;
+  font-size:26px;
+  font-weight:900;
+  letter-spacing:2px;
+  text-align:center;
+}
+@keyframes fromLeft{
+  from{
+    opacity:0;
+    transform:translateX(-220px) scale(.6);
+  }
+  to{
+    opacity:1;
+    transform:translateX(0) scale(1);
+  }
+}
+
+@keyframes fromRight{
+  from{
+    opacity:0;
+    transform:translateX(220px) scale(.6);
+  }
+  to{
+    opacity:1;
+    transform:translateX(0) scale(1);
+  }
+}
+
+@keyframes zoomNumber{
+  from{
+    opacity:0;
+    transform:scale(.2);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+@keyframes goPop{
+  0%{
+    transform:scale(.2);
+    opacity:0;
+  }
+  60%{
+    transform:scale(1.25);
+  }
+  100%{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+
+.leftAnim{
+  animation:fromLeft .45s ease;
+}
+
+.rightAnim{
+  animation:fromRight .45s ease;
+}
+
+.zoomAnim{
+  animation:zoomNumber .45s ease;
+}
+
+.goAnim{
+  animation:goPop .45s ease;
+}
+
+
+
+
+.scoreJump{
+    animation:scoreJump .18s ease;
+}
+
+@keyframes scoreJump{
+    0%{transform:scale(1)}
+    45%{transform:scale(1.18)}
+    100%{transform:scale(1)}
+}
+
+/* Blue layer move from down to up */
+.skyOverlay{
+    position:fixed;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+#waterLayer{
+    position:absolute;
+    left:-10%;
+    bottom:-85%;
+
+    width:120%;
+    height:90%;
+
+    background:linear-gradient(
+        180deg,
+        #FFE07A 0%,
+        #FFC95C 100%
+    );
+
+    backdrop-filter:blur(3px);
+
+    /* smoother shallow curve */
+    border-radius:50% 50% 0 0 / 4% 4% 0 0;
+
+    transition:transform .18s linear;
+}
+
+/* Timer */
+.timerBox{
+    position:absolute;
+    top:clamp(35px, 9vh, 100px);
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#111;
+    color:#fff;
+    padding:10px 24px;
+    border-radius:40px;
+    font-size:clamp(17px, 3vh, 22px);
+    font-weight:700;
+    z-index:10;
+}
+
+.clock{
+    position:relative;
+    width:20px;
+    height:20px;
+    border:2px solid #fff;
+    border-radius:50%;
+    flex-shrink:0;
+}
+
+.hand{
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:2px;
+    height:7px;
+    background:#fff;
+    transform-origin:bottom center;
+    animation:clockTick 1s linear infinite;
+}
+
+@keyframes clockTick{
+    from{transform:translate(-50%,-100%) rotate(0deg)}
+    to{transform:translate(-50%,-100%) rotate(360deg)}
+}
+
+/* Score */
+.scoreArea{
+    position:absolute;
+    left:50%;
+    top:clamp(115px, 22vh, 190px);
+    transform:translateX(-50%);
+    width:100%;
+    text-align:center;
+    z-index:9;
+}
+
+.scoreTitle{
+    color:#fff;
+    font-size:clamp(12px, 2.2vh, 16px);
+    font-weight:700;
+    letter-spacing:1px;
+    margin-bottom:2px;
+    text-shadow:0 2px 6px rgba(0,0,0,.15);
+}
+
+#score{
+    color:#fff;
+    font-size:clamp(62px, 13vh, 95px);
+    font-weight:900;
+    line-height:.95;
+    text-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+
+/* Levels */
+.levels{
+    position:absolute;
+    left:16px;
+    top:63%;
+    transform:translateY(-50%);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    height:180px;
+    z-index:9;
+    pointer-events:none;
+}
+
+.levels span{
+    color:#fff;
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:.5px;
+    opacity:.95;
+    text-shadow:0 2px 5px rgba(0,0,0,.15);
+}
+.levelCurveLines{
+    position:absolute;
+
+    left:0;
+    right:0;
+
+    top:63%;
+    transform:translateY(-50%);
+
+    height:180px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+
+    z-index:8;
+    pointer-events:none;
+
+    overflow:hidden;
+}
+
+.levelCurveLine{
+    width:calc(100% - 68px);
+    height:22px;
+
+    margin-left:68px;
+
+    border-top:2px solid rgba(255,255,255,.55);
+    border-radius:50%;
+
+    flex-shrink:0;
+}
+/* Ice Cream */
+.iceArea{
+    position:absolute;
+    left:50%;
+    bottom:0;
+    transform:translateX(-50%);
+    width:min(90vw, 400px);
+    height:min(58vh, 540px);
+    z-index:8;
+}
+
+#ice{
+    width:100%;
+    height:100%;
+    position:absolute;
+    left:50%;
+    bottom:0;
+    transform:translateX(-50%) scale(1.35,1.15);
+    object-fit:contain;
+    display:block;
+    user-select:none;
+    -webkit-user-drag:none;
+    pointer-events:none;
+}
+
+
+/* Small mobiles */
+@media (max-height:650px){
+    .timerBox{
+        top:30px;
+        padding:8px 20px;
+    }
+
+    .scoreArea{
+        top:105px;
+    }
+
+    .iceArea{
+        width:min(88vw,350px);
+        height:52vh;
+    }
+
+    .levels{
+        top:65%;
+        height:150px;
+    }
+
+    .levels span{
+        font-size:12px;
+    }
+}
+.finalZoom{
+    animation:finalZoom 1s ease;
+}
+
+@keyframes finalZoom{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.8)}
+    100%{transform:scale(1)}
+}
+
+
+.couponScreen{
+    width:100%;
+    min-height:100vh;
+    padding-top:55px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+    position:relative;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+
+    background:linear-gradient(
+        180deg,
+        #fff7c6 0%,
+        #ffe36b 45%,
+        #ffc928 100%
+    );
+}
+
+.couponScreen::before{
+    content:"";
+    position:absolute;
+    top:120px;
+    width:360px;
+    height:360px;
+    border-radius:50%;
+    background:radial-gradient(
+        circle,
+        rgba(255,255,255,.85) 0%,
+        rgba(255,255,255,0) 72%
+    );
+}
+
+.scoreBox{
+    text-align:center;
+    z-index:3;
+}
+
+.scoreTitle{
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:2px;
+    color:#6d4b00;
+    margin-bottom:4px;
+}
+
+.scoreNumber{
+    font-size:54px;
+    font-weight:900;
+    color:#8b1c1c;
+    line-height:1;
+    text-shadow:0 3px 8px rgba(255,255,255,.4);
+}
+
+.ticket{
+    position:relative;
+    width:285px;
+    background:#fff7fc;
+    padding:18px 15px;
+    text-align:center;
+    transform:rotate(-7deg);
+    border-radius:12px;
+    z-index:2;
+
+    box-shadow:
+        0 8px 0 #ff5313,
+        0 16px 28px rgba(0,0,0,.18);
+
+    clip-path:polygon(
+        0 0,100% 0,
+        100% 8%,97% 11%,100% 14%,
+        100% 24%,97% 27%,100% 30%,
+        100% 40%,97% 43%,100% 46%,
+        100% 56%,97% 59%,100% 62%,
+        100% 72%,97% 75%,100% 78%,
+        100% 88%,97% 91%,100% 94%,
+        100% 100%,0 100%,
+        0 94%,3% 91%,0 88%,
+        0 78%,3% 75%,0 72%,
+        0 62%,3% 59%,0 56%,
+        0 46%,3% 43%,0 40%,
+        0 30%,3% 27%,0 24%,
+        0 14%,3% 11%,0 8%
+    );
+}
+
+.topi{
+    color:#9c6d83;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:4px;
+    margin-bottom:6px;
+}
+
+.offered{
+    color:#8b1c1c;
+    font-size:50px;
+    font-weight:900;
+    line-height:1;
+}
+
+.offer span{
+    font-size:40px;
+}
+.cezooAttemptText{
+  margin-top:8px;
+  text-align:center;
+  font-size:11px;
+  font-weight:500;
+  color:#888;
+}
+.upto{
+    margin-top:6px;
+    color:#333;
+    font-size:18px;
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+.dash{
+    border-top:2px dashed #ddd;
+    margin:14px 0;
+}
+
+.bottom{
+    color:#b58ca2;
+    font-size:11px;
+    line-height:1.45;
+    font-weight:600;
+}
+.redeemBtn{
+    position:absolute;
+    left:50%;
+    bottom:25px;
+    transform:translateX(-50%);
+
+    width:calc(100% - 40px);
+    max-width:245px;
+
+    height:52px;
+
+    border:none;
+    border-radius:18px;
+
+    background:#111;
+    color:#fff;
+
+    font-size:17px;
+    font-weight:800;
+    letter-spacing:.5px;
+
+    z-index:3;
+}
+
+.arcScroller{
+    width:100%;
+    height:200px;
+    overflow:hidden;
+    position:relative;
+    z-index:3;
+
+    margin-top:40px;   /* Increase this (30px, 40px, 50px) as needed */
+}
+
+.arcTrack{
+    display:flex;
+    align-items:flex-end;
+    gap:18px;
+    width:max-content;
+    animation:none;
+}
+
+.couponScreen.playArc .arcTrack{
+    animation:arcScroll 14s linear infinite;
+}
+
+.arcImg{
+    width:110px;
+    height:115px;
+    object-fit:contain;
+    flex-shrink:0;
+}
+
+/* Smooth Arc (12 images) */
+.a1  {transform:translateY(70px) rotate(-24deg);}
+.a2  {transform:translateY(55px) rotate(-20deg);}
+.a3  {transform:translateY(40px) rotate(-15deg);}
+.a4  {transform:translateY(25px) rotate(-10deg);}
+.a5  {transform:translateY(12px) rotate(-5deg);}
+.a6  {transform:translateY(0px) rotate(-2deg);}
+.a7  {transform:translateY(0px) rotate(2deg);}
+.a8  {transform:translateY(12px) rotate(5deg);}
+.a9  {transform:translateY(25px) rotate(10deg);}
+.a10 {transform:translateY(40px) rotate(15deg);}
+.a11 {transform:translateY(55px) rotate(20deg);}
+.a12 {transform:translateY(70px) rotate(24deg);}
+
+@keyframes arcScroll{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+}
+
+.gameTopLeaves{
+    position:absolute;
+
+    top:-40px;
+    left:0;
+
+    width:100%;
+    height:auto;
+
+    object-fit:contain;
+
+    z-index:15;
+    pointer-events:none;
+
+    display:block;
+}
+
+
+/* =================================
+   CEZOO REWARD OVERLAY
+================================= */
+
+.cezooRewardOverlay{
+  position:absolute;
+  inset:0;
+
+  z-index:999999999;
+
+  background:rgba(0,0,0,.48);
+
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+
+  transition:
+    opacity .25s ease,
+    visibility .25s ease;
+}
+
+.cezooRewardOverlay.open{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+}
+
+
+/* =================================
+   REWARD BOTTOM SHEET
+================================= */
+
+.cezooRewardSheet{
+  position:absolute;
+
+  left:0;
+  right:0;
+  bottom:0;
+
+  width:100%;
+  height:82%;
+
+  background:#fff;
+
+  border-radius:28px 28px 0 0;
+
+  transform:translateY(105%);
+
+  transition:
+    transform .35s cubic-bezier(.22,.8,.25,1);
+
+  display:flex;
+  flex-direction:column;
+
+  overflow:hidden;
+
+  box-shadow:
+    0 -12px 38px rgba(0,0,0,.22);
+
+  box-sizing:border-box;
+}
+
+.cezooRewardOverlay.open .cezooRewardSheet{
+  transform:translateY(0);
+}
+
+
+/* =================================
+   TOP HANDLE
+================================= */
+
+.cezooRewardHandle{
+  width:46px;
+  height:5px;
+
+  margin:10px auto 4px;
+
+  border-radius:999px;
+  background:#d6d6d6;
+
+  flex-shrink:0;
+}
+
+
+/* =================================
+   TOP IMAGE
+================================= */
+
+.cezooRewardImageBox{
+  width:100%;
+  height:128px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:2px 0 4px;
+
+  flex-shrink:0;
+
+  box-sizing:border-box;
+}
+
+.cezooRewardTopImage{
+  width:145px;
+  height:120px;
+
+  object-fit:contain;
+  display:block;
+
+  user-select:none;
+  pointer-events:none;
+}
+
+
+/* =================================
+   PRODUCTS GRID
+================================= */
+
+.rewardProductsGrid{
+  width:100%;
+  flex:1;
+
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+
+  column-gap:12px;
+  row-gap:22px;
+
+  padding:8px 13px 45px;
+
+  overflow-y:auto;
+  overflow-x:hidden;
+
+  align-content:start;
+  align-items:start;
+
+  box-sizing:border-box;
+
+  -webkit-overflow-scrolling:touch;
+}
+
+
+/* =================================
+   PRODUCT CARD
+================================= */
+
+.rewardProductsGrid .productCard{
+  width:100%;
+  min-width:0;
+  max-width:100%;
+
+  display:block;
+
+  box-sizing:border-box;
+}
+
+
+/* =================================
+   PRODUCT IMAGE AREA
+================================= */
+
+.rewardProductsGrid .productImageWrap{
+  position:relative;
+
+  width:100%;
+  height:132px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  margin-bottom:12px;
+
+  overflow:visible;
+
+  box-sizing:border-box;
+}
+
+.rewardProductsGrid .productImage{
+  width:88%;
+  height:118px;
+
+  object-fit:contain;
+  display:block;
+
+  user-select:none;
+  -webkit-user-drag:none;
+}
+
+
+/* =================================
+   ADD BUTTON
+================================= */
+
+.rewardProductsGrid .addBtn{
+  position:absolute;
+
+  right:3px;
+  bottom:-8px;
+
+  width:42px;
+  min-width:42px;
+  height:36px;
+
+  padding:0;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border:1.5px solid #11d957;
+  border-radius:10px;
+
+  background:#fff;
+  color:#0aae43;
+
+  font-size:22px;
+  font-weight:800;
+  line-height:1;
+
+  z-index:20;
+
+  box-shadow:
+    0 3px 9px rgba(0,0,0,.12);
+
+  box-sizing:border-box;
+}
+
+
+/* =================================
+   QUANTITY BUTTON
+================================= */
+
+.rewardProductsGrid .addBtn.qtyMode{
+  width:94px;
+  min-width:94px;
+  height:36px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:0 2px;
+
+  background:#11d957;
+  border-color:#11d957;
+  color:#fff;
+}
+
+.rewardProductsGrid .addBtn.qtyMode button{
+  width:29px;
+  height:32px;
+
+  padding:0;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border:none;
+  background:transparent;
+  color:#fff;
+
+  font-size:20px;
+  font-weight:800;
+  line-height:1;
+
+  cursor:pointer;
+}
+
+.rewardProductsGrid .addBtn.qtyMode .qty{
+  min-width:24px;
+
+  text-align:center;
+
+  color:#fff;
+
+  font-size:15px;
+  font-weight:800;
+}
+
+
+/* =================================
+   PRODUCT DETAILS
+================================= */
+
+.rewardProductsGrid .productInfo{
+  width:100%;
+
+  padding:2px 3px 0;
+
+  box-sizing:border-box;
+}
+
+.rewardProductsGrid .priceRow{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+
+  gap:5px;
+
+  margin-bottom:5px;
+}
+
+.rewardProductsGrid .discountPrice{
+  color:#111;
+
+  font-size:15px;
+  font-weight:800;
+}
+
+.rewardProductsGrid .originalPrice{
+  color:#999;
+
+  font-size:12px;
+  font-weight:500;
+
+  text-decoration:line-through;
+}
+
+.rewardProductsGrid .productName{
+  min-height:20px;
+
+  color:#171717;
+
+  font-size:13px;
+  font-weight:650;
+  line-height:1.35;
+
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+
+  overflow:hidden;
+}
+
+.rewardProductsGrid .productNameTelugu{
+  margin-top:2px;
+
+  color:#777;
+
+  font-size:11px;
+  line-height:1.25;
+
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.rewardProductsGrid .productQty{
+  margin-top:5px;
+
+  color:#777;
+
+  font-size:12px;
+  font-weight:500;
+}
+
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-height:680px){
+
+  .cezooRewardSheet{
+    height:88%;
+  }
+
+  .cezooRewardImageBox{
+    height:105px;
+  }
+
+  .cezooRewardTopImage{
+    width:125px;
+    height:98px;
+  }
+
+  .rewardProductsGrid .productImageWrap{
+    height:115px;
+  }
+
+  .rewardProductsGrid .productImage{
+    height:102px;
+  }
+}
+
+
+
+
+.gameTermsText{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:6px;
+
+  margin:0;
+  padding:0 6px;
+
+  text-align:center;
+  color:#7a7a7a;
+  font-size:clamp(8px,2.6vw,11px);
+  line-height:1;
+  white-space:nowrap;
+
+  z-index:21;
+}
+
+.gameTermsText b{
+  color:#0f766e;
+  cursor:pointer;
+  text-decoration:none;
+  font-weight:700;
+}
+
+
+.simplePopup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.35);
+  display:none;
+  align-items:flex-end;
+  justify-content:center;
+  z-index:999999;
+}
+
+.simplePopup.show{
+  display:flex;
+}
+
+.simpleSheet{
+  width:100%;
+  max-height:82vh;
+  background:#fff;
+  border-radius:26px 26px 0 0;
+  padding:18px 20px 32px;
+  overflow:auto;
+  position:relative;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+/* Top Handle */
+.simpleSheet::before{
+  content:"";
+  display:block;
+  width:46px;
+  height:5px;
+  background:#d8d8d8;
+  border-radius:999px;
+  margin:0 auto 18px;
+}
+
+.simpleClose{
+  position:absolute;
+  top:14px;
+  right:16px;
+  width:36px;
+  height:36px;
+  border:none;
+  background:#f5f5f5;
+  color:#444;
+  border-radius:50%;
+  font-size:18px;
+  cursor:pointer;
+}
+
+/* Heading */
+.simpleSheet h2{
+  margin:0;
+  text-align:center;
+  font-size:22px;
+  font-weight:700;
+  color:#222;
+}
+
+/* Divider */
+.simpleSheet h2::after{
+  content:"";
+  display:block;
+  width:60px;
+  height:3px;
+  background:#11d957;
+  border-radius:999px;
+  margin:12px auto 18px;
+}
+
+/* Intro Text */
+.simpleSheet p{
+  margin:0 0 16px;
+  color:#666;
+  font-size:14px;
+  line-height:1.7;
+  text-align:center;
+}
+
+/* List */
+.simpleSheet ul{
+  margin:0;
+  padding-left:20px;
+}
+
+.simpleSheet li{
+  margin-bottom:14px;
+  color:#444;
+  font-size:14px;
+  line-height:1.7;
+}
+
+.simpleSheet li::marker{
+  color:#11d957;
+}
+
+/* =====================================================
+   CEZOO TIMER-END ICE.PNG ZOOM + IMAGE PIECE BLAST
+   No flash circle. No blast background. Existing screen stays visible.
+===================================================== */
+
+.cezooIceBlastLayer{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:99999999;
+  background:transparent;
+}
+
+.cezooIceBlastPiece{
+  position:absolute;
+  display:block;
+  background-image:url("ice.png");
+  background-repeat:no-repeat;
+  transform-origin:center;
+  backface-visibility:hidden;
+  will-change:transform,opacity;
+}
+
+/* Stop the old final score zoom because ice.png now zooms first. */
+#gamePopup .scoreNumber.finalZoom,
+#gamePopup #score.finalZoom{
+  animation:none;
+}
+
+
+
+/* =====================================================
+   CEZOO LOW / MEDIUM / HIGH / MAX PREMIUM DESIGN
+   Keep this section at the very bottom of the CSS file.
+===================================================== */
+
+#gamePopup{
+  --game-energy:0;
+  --game-glow:.08;
+  --game-scale:.88;
+}
+
+/* Premium sky */
+#gamePopup .skyOverlay{
+  isolation:isolate;
+}
+
+#gamePopup .skyOverlay::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-3;
+  pointer-events:none;
+
+  background:
+    radial-gradient(
+      circle at 50% 20%,
+      rgba(255,255,255,.35),
+      transparent 42%
+    ),
+    linear-gradient(
+      180deg,
+      #2bbbf3 0%,
+      #4bd2f8 42%,
+      #96ecff 100%
+    );
+
+  transition:
+    filter .35s ease,
+    background .35s ease;
+}
+
+#gamePopup .skyOverlay::after{
+  content:"";
+  position:absolute;
+  left:-15%;
+  top:16%;
+  width:130%;
+  height:44%;
+  z-index:-2;
+  pointer-events:none;
+
+  opacity:.38;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 30%,
+      rgba(255,255,255,.72) 0 9%,
+      transparent 27%
+    ),
+    radial-gradient(
+      ellipse at 50% 7%,
+      rgba(255,255,255,.54) 0 10%,
+      transparent 29%
+    ),
+    radial-gradient(
+      ellipse at 84% 38%,
+      rgba(255,255,255,.62) 0 9%,
+      transparent 27%
+    );
+
+  filter:blur(2px);
+
+  animation:
+    cezooPremiumSkyDrift
+    15s
+    linear
+    infinite;
+}
+
+@keyframes cezooPremiumSkyDrift{
+  from{
+    transform:translate3d(-3%,0,0);
+  }
+
+  to{
+    transform:translate3d(3%,0,0);
+  }
+}
+
+/* Voice aura */
+#gamePopup .cezooVoiceAura{
+  position:absolute;
+  left:50%;
+  top:55%;
+
+  width:min(92vw,450px);
+  aspect-ratio:1;
+
+  transform:
+    translate(-50%,-50%)
+    scale(var(--game-scale));
+
+  border-radius:50%;
+
+  pointer-events:none;
+  z-index:2;
+
+  opacity:
+    calc(
+      .20 +
+      var(--game-energy) * .006
+    );
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(
+        255,
+        255,
+        255,
+        calc(.08 + var(--game-glow))
+      ) 0%,
+      rgba(
+        255,
+        224,
+        104,
+        calc(.04 + var(--game-glow))
+      ) 27%,
+      rgba(
+        255,
+        153,
+        43,
+        calc(.01 + var(--game-glow))
+      ) 48%,
+      transparent 72%
+    );
+
+  filter:
+    blur(
+      calc(
+        4px -
+        var(--game-energy) * .02px
+      )
+    );
+
+  transition:
+    transform .14s linear,
+    opacity .14s linear,
+    filter .2s ease;
+}
+
+#gamePopup .cezooVoiceAura::before,
+#gamePopup .cezooVoiceAura::after{
+  content:"";
+  position:absolute;
+  inset:10%;
+
+  border-radius:50%;
+
+  border:
+    2px solid
+    rgba(
+      255,
+      255,
+      255,
+      calc(.10 + var(--game-energy) * .005)
+    );
+
+  transform:
+    scale(
+      calc(
+        .86 +
+        var(--game-energy) * .002
+      )
+    );
+}
+
+#gamePopup .cezooVoiceAura::after{
+  inset:24%;
+  border-width:1px;
+}
+
+/* Timer */
+#gamePopup .timerBox{
+  top:clamp(24px,6vh,58px);
+
+  min-width:132px;
+  justify-content:center;
+
+  padding:11px 20px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(7,18,37,.94),
+      rgba(8,31,57,.85)
+    );
+
+  border:
+    1px solid
+    rgba(255,255,255,.22);
+
+  box-shadow:
+    0 12px 30px rgba(3,35,55,.24),
+    inset 0 1px 0 rgba(255,255,255,.12);
+
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+
+/* Score card */
+#gamePopup .scoreArea{
+  top:clamp(104px,18vh,150px);
+
+  width:min(88%,360px);
+
+  padding:14px 18px 16px;
+
+  border-radius:24px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.18),
+      rgba(255,255,255,.07)
+    );
+
+  border:
+    1px solid
+    rgba(255,255,255,.24);
+
+  box-shadow:
+    0 16px 36px rgba(12,77,111,.16),
+    inset 0 1px 0 rgba(255,255,255,.20);
+
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+
+  transition:
+    box-shadow .25s ease,
+    border-color .25s ease,
+    transform .25s ease;
+}
+
+#gamePopup #score{
+  font-size:clamp(70px,13vh,104px);
+
+  transform:
+    scale(
+      calc(
+        1 +
+        var(--game-energy) * .0012
+      )
+    );
+
+  text-shadow:
+    0 5px 18px rgba(0,48,81,.22),
+    0 0
+    calc(
+      8px +
+      var(--game-energy) * .20px
+    )
+    rgba(255,255,255,.56);
+
+  transition:
+    transform .14s linear,
+    text-shadow .20s ease,
+    color .20s ease;
+}
+
+/* Level rail */
+#gamePopup .levels{
+  left:14px;
+  top:62%;
+
+  height:210px;
+
+  padding:10px 7px;
+
+  border-radius:16px;
+
+  background:
+    rgba(7,52,83,.14);
+
+  border:
+    1px solid
+    rgba(255,255,255,.18);
+
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+
+  transition:
+    box-shadow .25s ease,
+    border-color .25s ease;
+}
+
+#gamePopup .levelCurveLines{
+  top:62%;
+  height:210px;
+}
+
+#gamePopup .levelCurveLine{
+  width:calc(100% - 72px);
+  margin-left:72px;
+
+  border-top:
+    1px solid
+    rgba(255,255,255,.34);
+
+  transition:
+    border-color .25s ease,
+    filter .25s ease;
+}
+
+/* Ice-cream power glow */
+#gamePopup .iceArea{
+  width:min(94vw,430px);
+  height:min(60vh,555px);
+
+  filter:
+    drop-shadow(
+      0 18px 22px
+      rgba(12,84,111,.17)
+    );
+
+  transition:
+    filter .25s ease;
+}
+
+#gamePopup .iceArea::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:4%;
+
+  width:76%;
+  height:82%;
+
+  transform:
+    translateX(-50%)
+    scale(
+      calc(
+        .86 +
+        var(--game-energy) * .0023
+      )
+    );
+
+  border-radius:50%;
+  pointer-events:none;
+  z-index:-1;
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(
+        255,
+        247,
+        171,
+        calc(.06 + var(--game-energy) * .004)
+      ) 0%,
+      rgba(
+        255,
+        174,
+        57,
+        calc(.02 + var(--game-energy) * .0025)
+      ) 44%,
+      transparent 72%
+    );
+
+  filter:blur(9px);
+
+  transition:
+    transform .14s linear,
+    opacity .2s ease;
+}
+
+#gamePopup #ice{
+  transform:
+    translateX(-50%)
+    scale(
+      calc(
+        1.28 +
+        var(--game-energy) * .0011
+      ),
+      calc(
+        1.10 +
+        var(--game-energy) * .0005
+      )
+    );
+
+  transition:
+    transform .14s linear,
+    filter .2s ease;
+}
+
+/* Shout message */
+#gamePopup .cezooShoutPrompt{
+  position:absolute;
+  left:50%;
+  bottom:clamp(24px,5vh,48px);
+
+  transform:
+    translate(-50%,18px)
+    scale(.92);
+
+  min-width:170px;
+
+  padding:11px 22px;
+
+  border-radius:999px;
+
+  color:#fff;
+  text-align:center;
+
+  font-size:14px;
+  font-weight:900;
+  letter-spacing:1.5px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5,19,38,.94),
+      rgba(8,40,67,.88)
+    );
+
+  border:
+    1px solid
+    rgba(255,255,255,.25);
+
+  box-shadow:
+    0 12px 30px rgba(2,33,51,.28);
+
+  opacity:0;
+  visibility:hidden;
+
+  z-index:90;
+  pointer-events:none;
+
+  transition:
+    opacity .2s ease,
+    visibility .2s ease,
+    transform .2s ease,
+    background .2s ease,
+    box-shadow .2s ease;
+}
+
+#gamePopup .cezooShoutPrompt.show{
+  opacity:1;
+  visibility:visible;
+
+  transform:
+    translate(-50%,0)
+    scale(1);
+}
+
+#gamePopup .cezooShoutPrompt.medium{
+  background:
+    linear-gradient(
+      180deg,
+      #f1a928,
+      #d77b00
+    );
+}
+
+#gamePopup .cezooShoutPrompt.high{
+  background:
+    linear-gradient(
+      180deg,
+      #ff7b2d,
+      #ed3d11
+    );
+
+  box-shadow:
+    0 12px 34px rgba(255,87,24,.42);
+}
+
+#gamePopup .cezooShoutPrompt.max{
+  background:
+    linear-gradient(
+      180deg,
+      #ff425f,
+      #bd0f33
+    );
+
+  box-shadow:
+    0 0 25px rgba(255,54,91,.68),
+    0 14px 36px rgba(150,0,36,.36);
+
+  animation:
+    cezooMaxPromptPulse
+    .52s
+    ease-in-out
+    infinite alternate;
+}
+
+@keyframes cezooMaxPromptPulse{
+  from{
+    transform:
+      translate(-50%,0)
+      scale(1);
+  }
+
+  to{
+    transform:
+      translate(-50%,0)
+      scale(1.06);
+  }
+}
+
+/* ================= LOW ================= */
+
+#gamePopup.gameEnergyLow .scoreArea{
+  box-shadow:
+    0 16px 35px rgba(13,75,111,.16),
+    inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+/* ================= MEDIUM ================= */
+
+#gamePopup.gameEnergyMedium .scoreArea{
+  border-color:
+    rgba(255,222,95,.52);
+
+  box-shadow:
+    0 0 28px rgba(255,206,72,.28),
+    0 17px 38px rgba(13,75,111,.18);
+}
+
+#gamePopup.gameEnergyMedium #score{
+  color:#fff9d5;
+}
+
+#gamePopup.gameEnergyMedium .levels{
+  border-color:
+    rgba(255,222,95,.48);
+
+  box-shadow:
+    0 0 20px rgba(255,204,58,.20);
+}
+
+#gamePopup.gameEnergyMedium
+.levelCurveLine{
+  border-color:
+    rgba(255,244,174,.62);
+}
+
+#gamePopup.gameEnergyMedium #ice{
+  filter:
+    brightness(1.06)
+    saturate(1.08);
+}
+
+/* ================= HIGH ================= */
+
+#gamePopup.gameEnergyHigh .skyOverlay::before{
+  filter:
+    saturate(1.18)
+    brightness(1.03);
+}
+
+#gamePopup.gameEnergyHigh .scoreArea{
+  border-color:
+    rgba(255,156,64,.70);
+
+  box-shadow:
+    0 0 36px rgba(255,114,40,.42),
+    0 18px 42px rgba(13,75,111,.18);
+}
+
+#gamePopup.gameEnergyHigh #score{
+  color:#fff2d8;
+
+  text-shadow:
+    0 5px 18px rgba(0,48,81,.22),
+    0 0 24px rgba(255,151,59,.82);
+}
+
+#gamePopup.gameEnergyHigh .levels{
+  border-color:
+    rgba(255,150,63,.72);
+
+  box-shadow:
+    0 0 28px rgba(255,111,35,.38);
+}
+
+#gamePopup.gameEnergyHigh
+.levelCurveLine{
+  border-color:
+    rgba(255,205,148,.82);
+
+  filter:
+    drop-shadow(
+      0 0 5px
+      rgba(255,116,31,.56)
+    );
+}
+
+#gamePopup.gameEnergyHigh #ice{
+  filter:
+    brightness(1.10)
+    saturate(1.16)
+    drop-shadow(
+      0 0 18px
+      rgba(255,159,62,.58)
+    );
+}
+
+/* ================= MAX ================= */
+
+#gamePopup.gameEnergyMax .skyOverlay::before{
+  filter:
+    saturate(1.35)
+    brightness(1.08);
+}
+
+#gamePopup.gameEnergyMax .scoreArea{
+  border-color:
+    rgba(255,85,112,.92);
+
+  box-shadow:
+    0 0 42px rgba(255,49,88,.60),
+    0 18px 44px rgba(111,0,31,.24);
+
+  animation:
+    cezooMaxScoreCardPulse
+    .58s
+    ease-in-out
+    infinite alternate;
+}
+
+#gamePopup.gameEnergyMax #score{
+  color:#fff;
+
+  text-shadow:
+    0 0 12px rgba(255,255,255,.95),
+    0 0 28px rgba(255,73,100,.96),
+    0 0 48px rgba(255,37,75,.66);
+}
+
+#gamePopup.gameEnergyMax .levels{
+  border-color:
+    rgba(255,75,105,.92);
+
+  box-shadow:
+    0 0 34px rgba(255,43,79,.58);
+}
+
+#gamePopup.gameEnergyMax
+.levelCurveLine{
+  border-color:
+    rgba(255,223,228,.96);
+
+  filter:
+    drop-shadow(
+      0 0 7px
+      rgba(255,47,85,.92)
+    );
+}
+
+#gamePopup.gameEnergyMax #ice{
+  filter:
+    brightness(1.18)
+    saturate(1.25)
+    drop-shadow(
+      0 0 25px
+      rgba(255,65,93,.84)
+    );
+
+  animation:
+    cezooMaxIcePower
+    .46s
+    ease-in-out
+    infinite alternate;
+}
+
+@keyframes cezooMaxScoreCardPulse{
+  from{
+    transform:
+      translateX(-50%)
+      scale(1);
+  }
+
+  to{
+    transform:
+      translateX(-50%)
+      scale(1.025);
+  }
+}
+
+@keyframes cezooMaxIcePower{
+  from{
+    transform:
+      translateX(-50%)
+      scale(
+        calc(
+          1.28 +
+          var(--game-energy) * .0011
+        ),
+        calc(
+          1.10 +
+          var(--game-energy) * .0005
+        )
+      );
+  }
+
+  to{
+    transform:
+      translateX(-50%)
+      scale(1.43,1.19);
+  }
+}
+
+/* Do not interfere with the working blast */
+#gamePopup .cezooIceBlastLayer,
+#gamePopup .cezooIceBlastPiece{
+  z-index:2147483000;
+}
+
+#gamePopup .cezooIceBlastLayer{
+  pointer-events:none;
+}
+
+@media(max-height:680px){
+  #gamePopup .cezooShoutPrompt{
+    bottom:15px;
+    padding:9px 18px;
+    font-size:12px;
+  }
+
+  #gamePopup .scoreArea{
+    top:98px;
+  }
+
+  #gamePopup .levels,
+  #gamePopup .levelCurveLines{
+    height:170px;
+  }
+}
+
+
+
+/* =====================================================
+   CEZOO SLOW CRACK THEN BLAST — FINAL OVERRIDE
+   Ice width remains unchanged.
+===================================================== */
+
+#gamePopup .cezooIceCrackLayer{
+  position:absolute;
+
+  display:block;
+  overflow:visible;
+
+  z-index:99999998;
+
+  pointer-events:none;
+
+  opacity:1;
+
+  filter:
+    drop-shadow(
+      0 1px 1px
+      rgba(255,255,255,.75)
+    )
+    drop-shadow(
+      0 2px 2px
+      rgba(39,18,7,.72)
+    );
+}
+
+#gamePopup .cezooIceCrackPath{
+  fill:none;
+
+  stroke:
+    rgba(70,36,18,.90);
+
+  stroke-width:2.2;
+
+  stroke-linecap:round;
+  stroke-linejoin:round;
+
+  vector-effect:
+    non-scaling-stroke;
+
+  stroke-dasharray:1000;
+  stroke-dashoffset:1000;
+
+  animation:
+    cezooSlowCrackDraw
+    1.15s
+    cubic-bezier(.18,.72,.22,1)
+    forwards;
+
+  animation-delay:
+    var(--crack-delay);
+}
+
+#gamePopup .cezooIceCrackPath:nth-child(2n){
+  stroke-width:1.6;
+  opacity:.88;
+}
+
+#gamePopup .cezooIceCrackPath:nth-child(3n){
+  stroke:
+    rgba(255,255,255,.72);
+
+  stroke-width:1;
+}
+
+@keyframes cezooSlowCrackDraw{
+  0%{
+    stroke-dashoffset:1000;
+    opacity:0;
+  }
+
+  12%{
+    opacity:1;
+  }
+
+  100%{
+    stroke-dashoffset:0;
+    opacity:1;
+  }
+}
+
+/*
+  During cracking, keep the original image size.
+  Only brightness changes. No width expansion.
+*/
+#gamePopup.cezooIceCracking #ice{
+  width:100%;
+  height:100%;
+
+  transform:
+    translateX(-50%)
+    scale(1.35,1.15);
+
+  transform-origin:
+    center bottom;
+}
+
+#gamePopup.cezooIceCracking .iceArea{
+  width:min(94vw,430px);
+  height:min(60vh,555px);
+}
+
+/* Blast pieces stay above all game UI. */
+#gamePopup .cezooIceBlastLayer{
+  position:absolute;
+  inset:0;
+
+  width:100%;
+  height:100%;
+
+  overflow:hidden;
+
+  pointer-events:none;
+
+  z-index:99999999;
+
+  background:transparent;
+}
+
+#gamePopup .cezooIceBlastPiece{
+  position:absolute;
+
+  display:block;
+  visibility:visible;
+
+  background-image:
+    url("ice.png");
+
+  background-repeat:
+    no-repeat;
+
+  transform-origin:
+    center center;
+
+  backface-visibility:
+    hidden;
+
+  -webkit-backface-visibility:
+    hidden;
+
+  will-change:
+    transform,
+    opacity;
+}
+
+
+
+/* =====================================================
+   CEZOO SAME GAME SCREEN ZOOM → BLAST FINAL OVERRIDE
+===================================================== */
+
+/*
+  Remove every older crack overlay completely.
+*/
+#gamePopup .cezooIceCrackLayer,
+#gamePopup .cezooIceCrackPath{
+  display:none;
+  visibility:hidden;
+  opacity:0;
+  animation:none;
+}
+
+/*
+  The original #ice remains inside the same game screen.
+*/
+#gamePopup.cezooIceZooming .iceArea,
+#gamePopup.cezooIceBlastRunning .iceArea{
+  position:absolute;
+  left:50%;
+  bottom:0;
+
+  width:min(94vw,430px);
+  height:min(60vh,555px);
+
+  transform:
+    translateX(-50%);
+
+  overflow:visible;
+}
+
+/*
+  Disable other energy/max animations only during
+  the ending so they do not fight the JS zoom.
+*/
+#gamePopup.cezooIceZooming #ice,
+#gamePopup.cezooIceBlastRunning #ice{
+  animation:none;
+  transition:none;
+
+  transform-origin:
+    center bottom;
+}
+
+/*
+  Blast layer is inside #gamePopup only.
+  It does not create or cover another screen.
+*/
+#gamePopup .cezooIceBlastLayer{
+  position:absolute;
+  inset:0;
+
+  width:100%;
+  height:100%;
+
+  display:block;
+  visibility:visible;
+
+  overflow:hidden;
+
+  pointer-events:none;
+
+  z-index:99999999;
+
+  background:transparent;
+}
+
+/*
+  Each piece is cropped from ice.png and starts
+  exactly where the zoomed original image was.
+*/
+#gamePopup .cezooIceBlastPiece{
+  position:absolute;
+
+  display:block;
+  visibility:visible;
+
+  background-image:
+    url("ice.png");
+
+  background-repeat:
+    no-repeat;
+
+  transform-origin:
+    center center;
+
+  backface-visibility:
+    hidden;
+
+  -webkit-backface-visibility:
+    hidden;
+
+  will-change:
+    transform,
+    opacity;
+}
+
+
+
+/* =====================================================
+   CEZOO HIDE UI → SAME-WIDTH ICE FRONT → BLAST
+===================================================== */
+
+/*
+  Timer, YOUR MAX SCREAM SCORE, score,
+  levels and curve lines move upward and disappear.
+*/
+#gamePopup .timerBox,
+#gamePopup .scoreArea,
+#gamePopup .levels,
+#gamePopup .levelCurveLines,
+#gamePopup .cezooShoutPrompt{
+  transition:
+    opacity .52s ease,
+    visibility .52s ease,
+    transform .52s cubic-bezier(.20,.72,.20,1);
+}
+
+#gamePopup.cezooEndingHideUI .timerBox{
+  opacity:0;
+  visibility:hidden;
+
+  transform:
+    translateX(-50%)
+    translateY(-24px);
+
+  pointer-events:none;
+}
+
+#gamePopup.cezooEndingHideUI .scoreArea{
+  opacity:0;
+  visibility:hidden;
+
+  transform:
+    translateX(-50%)
+    translateY(-34px);
+
+  pointer-events:none;
+}
+
+#gamePopup.cezooEndingHideUI .levels{
+  opacity:0;
+  visibility:hidden;
+
+  transform:
+    translateY(calc(-50% - 28px));
+}
+
+#gamePopup.cezooEndingHideUI .levelCurveLines{
+  opacity:0;
+  visibility:hidden;
+
+  transform:
+    translateY(calc(-50% - 28px));
+}
+
+#gamePopup.cezooEndingHideUI .cezooShoutPrompt{
+  opacity:0;
+  visibility:hidden;
+}
+
+/*
+  Keep the ice image box at exactly the normal size.
+  Never increase width or height during ending.
+*/
+#gamePopup.cezooEndingHideUI .iceArea,
+#gamePopup.cezooIceComingFront .iceArea,
+#gamePopup.cezooIceBlastRunning .iceArea{
+  position:absolute;
+  left:50%;
+  bottom:0;
+
+  width:min(94vw,430px);
+  height:min(60vh,555px);
+
+  transform:
+    translateX(-50%);
+
+  overflow:visible;
+}
+
+/*
+  Disable MAX pulse and every CSS zoom during ending.
+  JavaScript changes only translateY, brightness and shadow.
+*/
+#gamePopup.cezooEndingHideUI #ice,
+#gamePopup.cezooIceComingFront #ice,
+#gamePopup.cezooIceBlastRunning #ice{
+  width:100%;
+  height:100%;
+
+  animation:none;
+  transition:none;
+
+  transform-origin:
+    center bottom;
+}
+
+/*
+  Remove old crack layers if older CSS/JS remains cached.
+*/
+#gamePopup .cezooIceCrackLayer,
+#gamePopup .cezooIceCrackPath{
+  display:none;
+  visibility:hidden;
+  opacity:0;
+  animation:none;
+}
+
+/*
+  Blast stays inside the current game popup.
+*/
+#gamePopup .cezooIceBlastLayer{
+  position:absolute;
+  inset:0;
+
+  width:100%;
+  height:100%;
+
+  display:block;
+  visibility:visible;
+
+  overflow:hidden;
+
+  pointer-events:none;
+
+  z-index:99999999;
+
+  background:transparent;
+}
+
+#gamePopup .cezooIceBlastPiece{
+  position:absolute;
+
+  display:block;
+  visibility:visible;
+
+  background-image:
+    url("ice.png");
+
+  background-repeat:
+    no-repeat;
+
+  transform-origin:
+    center center;
+
+  backface-visibility:
+    hidden;
+
+  -webkit-backface-visibility:
+    hidden;
+
+  will-change:
+    transform,
+    opacity;
+}
+
+
+
+/* =====================================================
+   CEZOO EXACT-SIZE 1156 PIECE BLAST — FINAL OVERRIDE
+===================================================== */
+
+/*
+  No zoom, no translate, no scale and no width change
+  is applied to the original ice image during ending.
+*/
+#gamePopup.cezooEndingHideUI #ice,
+#gamePopup.cezooIcePieceReady #ice,
+#gamePopup.cezooIceBlastRunning #ice{
+  width:100%;
+  height:100%;
+
+  animation:none;
+  transition:none;
+
+  transform:
+    translateX(-50%)
+    scale(1.35,1.15);
+
+  transform-origin:
+    center bottom;
+}
+
+/*
+  Keep the normal ice container size unchanged.
+*/
+#gamePopup.cezooEndingHideUI .iceArea,
+#gamePopup.cezooIcePieceReady .iceArea,
+#gamePopup.cezooIceBlastRunning .iceArea{
+  position:absolute;
+
+  left:50%;
+  bottom:0;
+
+  width:min(94vw,430px);
+  height:min(60vh,555px);
+
+  transform:
+    translateX(-50%);
+
+  overflow:visible;
+}
+
+/*
+  Piece layer stays inside the current game screen.
+*/
+#gamePopup .cezooIceBlastLayer{
+  position:absolute;
+  inset:0;
+
+  width:100%;
+  height:100%;
+
+  display:block;
+  visibility:visible;
+
+  overflow:hidden;
+
+  pointer-events:none;
+
+  z-index:99999999;
+
+  background:transparent;
+
+  perspective:900px;
+}
+
+/*
+  Each piece uses the original ice.png.
+  No piece scale is used before or during the blast.
+*/
+#gamePopup .cezooIceBlastPiece{
+  position:absolute;
+
+  display:block;
+  visibility:visible;
+
+  background-image:
+    url("ice.png");
+
+  background-repeat:
+    no-repeat;
+
+  transform-origin:
+    center center;
+
+  backface-visibility:
+    hidden;
+
+  -webkit-backface-visibility:
+    hidden;
+
+  will-change:
+    transform,
+    opacity;
+
+  filter:
+    brightness(1.04)
+    saturate(1.04);
+}
+
+/*
+  While the tiny-piece image is waiting,
+  it still looks like one complete ice.png.
+*/
+#gamePopup.cezooIcePieceReady
+.cezooIceBlastPiece{
+  filter:
+    brightness(1.08)
+    saturate(1.06)
+    drop-shadow(
+      0 1px 1px
+      rgba(255,255,255,.18)
+    );
+}
+
+/*
+  Remove every older crack overlay.
+*/
+#gamePopup .cezooIceCrackLayer,
+#gamePopup .cezooIceCrackPath{
+  display:none;
+  visibility:hidden;
+  opacity:0;
+  animation:none;
+}
+
+
+/* =====================================================
+   CEZOO FINAL SMOOTH ICE ZOOM, CRACK AND BLAST
+   Original #ice dimensions and aspect ratio never change.
+===================================================== */
+#gamePopup .iceArea{
+  transform-origin:center bottom;
+}
+
+#gamePopup.cezooEndingHideUI .timerBox,
+#gamePopup.cezooEndingHideUI .scoreArea,
+#gamePopup.cezooEndingHideUI .levels,
+#gamePopup.cezooEndingHideUI .levelCurveLines,
+#gamePopup.cezooEndingHideUI .cezooShoutPrompt{
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .24s ease, visibility .24s ease;
+}
+
+#gamePopup.cezooEndingHideUI #ice,
+#gamePopup.cezooIceCracking #ice,
+#gamePopup.cezooIceBlastRunning #ice{
+  width:100%;
+  height:100%;
+  animation:none;
+  transition:opacity .06s linear;
+}
+
+#gamePopup .cezooIceCrackLayer{
+  position:absolute;
+  pointer-events:none;
+  z-index:99999998;
+  opacity:0;
+  animation:cezooCrackReveal .42s ease forwards;
+}
+
+#gamePopup .cezooIceCrackPath{
+  position:absolute;
+  inset:0;
+  background:rgba(255,255,255,.92);
+  clip-path:var(--crack-points);
+  filter:drop-shadow(0 0 2px rgba(70,120,170,.9));
+}
+
+@keyframes cezooCrackReveal{
+  0%{opacity:0;transform:scale(.98)}
+  45%{opacity:1;transform:scale(1)}
+  100%{opacity:1;transform:scale(1)}
+}
+
+#gamePopup .cezooIceBlastLayer{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:99999999;
+  background:transparent;
+  contain:layout paint;
+}
+
+#gamePopup .cezooIceBlastPiece{
+  position:absolute;
+  display:block;
+  background-image:url("ice.png");
+  background-repeat:no-repeat;
+  transform-origin:center;
+  backface-visibility:hidden;
+  will-change:transform,opacity;
+}
+
+
+/* =====================================================
+   FINAL 60-PIECE BLAST OVERRIDES
+   Zoom -> normal centered size -> cracks -> 60 pieces
+   No forced override rules are used.
+===================================================== */
+#gamePopup .cezooIceCrackLayer{
+  display:block;
+  visibility:visible;
+  opacity:0;
+  overflow:hidden;
+}
+
+#gamePopup .cezooIceCrackPath{
+  display:block;
+  visibility:visible;
+  opacity:1;
+}
+
+#gamePopup.cezooIceCracking #ice{
+  opacity:1;
+  visibility:visible;
+}
+
+#gamePopup.cezooIceCracking .iceArea{
+  transform:translateX(-50%) scale(1);
+}
+
+#gamePopup .cezooIceBlastPiece{
+  background-image:url("ice.png");
+  background-repeat:no-repeat;
+  background-color:transparent;
+}
+
+/* =====================================================
+   CEZOO FINAL SAME-SCREEN 15-PIECE CRACK THEN BLAST
+   Keep this block at the absolute bottom of game.css.
+===================================================== */
+
+/*
+  The ending always remains inside the current gamePopup.
+  No second page, sheet or screen is created.
+*/
+#gamePopup{
+  overflow:hidden;
+}
+
+/*
+  Give the existing ice area enough paint space while zooming.
+  This prevents top and bottom cutting.
+*/
+#gamePopup.cezooEndingHideUI .iceArea,
+#gamePopup.cezooIcePieceReady .iceArea,
+#gamePopup.cezooIceCracking .iceArea,
+#gamePopup.cezooIceBlastRunning .iceArea{
+  position:absolute;
+  left:50%;
+  bottom:0;
+
+  width:min(90vw,400px);
+  height:min(58vh,540px);
+
+  overflow:visible;
+
+  transform-origin:center bottom;
+
+  z-index:8;
+}
+
+/*
+  Freeze all older MAX/energy animations during ending.
+  JavaScript performs one uniform zoom on .iceArea.
+*/
+#gamePopup.cezooEndingHideUI #ice,
+#gamePopup.cezooIcePieceReady #ice,
+#gamePopup.cezooIceCracking #ice,
+#gamePopup.cezooIceBlastRunning #ice{
+  width:100%;
+  height:100%;
+
+  animation:none !important;
+  transition:none !important;
+
+  transform:
+    translateX(-50%)
+    scale(1.35,1.15);
+
+  transform-origin:center bottom;
+
+  opacity:1;
+  visibility:visible;
+}
+
+/*
+  The JS hides #ice only after the identical
+  15-piece copy has painted.
+*/
+#gamePopup.cezooIcePieceReady #ice,
+#gamePopup.cezooIceCracking #ice,
+#gamePopup.cezooIceBlastRunning #ice{
+  transition:opacity .05s linear !important;
+}
+
+/*
+  One transparent layer inside the same game screen.
+  overflow:visible lets pieces leave the image area,
+  while #gamePopup still contains the complete effect.
+*/
+#gamePopup .cezooIceBlastLayer{
+  position:absolute;
+  inset:0;
+
+  width:100%;
+  height:100%;
+
+  overflow:visible;
+
+  pointer-events:none;
+
+  z-index:2147483000;
+
+  background:transparent;
+}
+
+/*
+  Exactly 15 irregular front-facing pieces.
+*/
+#gamePopup .cezooIceBlastPiece{
+  position:absolute;
+
+  display:block;
+  visibility:visible;
+
+  background-image:url("ice.png");
+  background-repeat:no-repeat;
+  background-position:0 0;
+
+  transform-origin:center center;
+
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+
+  will-change:transform,opacity;
+
+  opacity:1;
+
+  filter:
+    drop-shadow(
+      0 0 1px
+      rgba(255,255,255,.94)
+    )
+    drop-shadow(
+      0 0 1.5px
+      rgba(12,16,22,.88)
+    );
+}
+
+/*
+  No old drawn crack overlay is needed.
+  The image itself separates into the 24 shards.
+*/
+#gamePopup .cezooIceCrackLayer,
+#gamePopup .cezooIceCrackPath{
+  display:none !important;
+  visibility:hidden !important;
+  opacity:0 !important;
+  animation:none !important;
+}
+
+/* Small center flash when the cracked pieces launch. */
+#gamePopup .cezooIceBlastFlash{
+  position:absolute;
+
+  width:18px;
+  height:18px;
+
+  border-radius:50%;
+
+  background:#ffffff;
+
+  transform:
+    translate(-50%,-50%)
+    scale(0);
+
+  pointer-events:none;
+
+  z-index:2147483001;
+
+  box-shadow:
+    0 0 24px 12px
+    rgba(255,255,255,.98),
+    0 0 58px 28px
+    rgba(255,255,255,.64);
+
+  animation:
+    cezooSameScreenBlastFlash
+    .46s
+    ease-out
+    forwards;
+}
+
+@keyframes cezooSameScreenBlastFlash{
+  0%{
+    opacity:1;
+
+    transform:
+      translate(-50%,-50%)
+      scale(.1);
+  }
+
+  100%{
+    opacity:0;
+
+    transform:
+      translate(-50%,-50%)
+      scale(10);
+  }
+}
+
