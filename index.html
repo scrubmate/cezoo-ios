@@ -6684,11 +6684,18 @@ body.location-page-open{ overflow:hidden !important; }
   transition:background .22s ease, border-radius .22s ease, transform .18s ease;
 }
 
-.cezooModeBtn:active{ transform:scale(.98); }
-.cezooModeBtn span{ display:block; line-height:1; white-space:nowrap; }
+.cezooModeBtn:active{
+  transform:scale(.98);
+}
 
-/* One PNG follows the selected service and sits on its last letter:
-   CEZOO = O, FOOD = D, SPECIAL = L. */
+.cezooModeBtn span{
+  display:block;
+  line-height:1;
+  white-space:nowrap;
+}
+
+/* One PNG follows the selected service and sits above its last letter:
+   CEZOO = O, FOOD = D, SPECIAL = L */
 .cezooSittingImage{
   position:absolute;
   width:42px;
@@ -6702,10 +6709,18 @@ body.location-page-open{ overflow:hidden !important; }
   padding:0;
 }
 
-/* No visible gap between the image and the final letter */
-.cezooModeBtn[data-mode="cezoo"] .cezooSittingImage{ right:5px; }
-.cezooModeBtn[data-mode="food"] .cezooSittingImage{ right:10px; }
-.cezooModeBtn[data-mode="special"] .cezooSittingImage{ right:3px; }
+/* Moved 3px more left */
+.cezooModeBtn[data-mode="cezoo"] .cezooSittingImage{
+  right:8px;
+}
+
+.cezooModeBtn[data-mode="food"] .cezooSittingImage{
+  right:13px;
+}
+
+.cezooModeBtn[data-mode="special"] .cezooSittingImage{
+  right:6px;
+}
 
 .cezooModeBtn[data-mode="cezoo"] span{
   font-family:"Bungee",sans-serif;
@@ -6768,7 +6783,6 @@ body[data-cezoo-mode="special"] #contentArea{
   min-height:0;
   background:#fff;
 }
-
 body[data-cezoo-mode="food"] #cezooFoodPage,
 body[data-cezoo-mode="special"] #cezooSpecialPage{
   display:block;
