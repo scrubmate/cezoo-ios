@@ -6708,7 +6708,7 @@ body.location-page-open{ overflow:hidden !important; }
   height:42px;
   object-fit:contain;
   left:50%;
-  bottom:68%;
+  bottom:58%;
   transform:translateX(-42%);
   z-index:9999;
   pointer-events:none;
@@ -6810,11 +6810,45 @@ body[data-cezoo-mode="special"] #topSection{
   }
   .cezooSittingImage{
     left:50%;
-    bottom:68%;
+    bottom:58%;
     transform:translateX(-42%);
   }
   .cezooModeBtn[data-mode="food"] span{font-size:25px;}
   .cezooModeBtn[data-mode="special"] span{font-size:22px;}
+}
+
+
+/* Small one-time cracker burst for FOOD and SPECIAL.
+   It is GPU-only, non-blocking and removed immediately after the animation. */
+.cezooCrackerBurst{
+  position:fixed;
+  left:0;
+  top:0;
+  width:1px;
+  height:1px;
+  z-index:100000;
+  pointer-events:none;
+  contain:layout style paint;
+}
+.cezooCrackerPiece{
+  position:absolute;
+  width:5px;
+  height:5px;
+  border-radius:2px;
+  background:currentColor;
+  transform:translate3d(0,0,0) scale(.7);
+  opacity:1;
+  animation:cezooCrackerPop 320ms cubic-bezier(.2,.75,.3,1) forwards;
+  will-change:transform,opacity;
+}
+@keyframes cezooCrackerPop{
+  to{
+    transform:translate3d(var(--cx),var(--cy),0) rotate(var(--cr)) scale(1);
+    opacity:0;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .cezooCrackerPiece{animation-duration:1ms;}
 }
 
 </style>
@@ -19415,6 +19449,38 @@ setInterval(() => {
     if(inlineColor) cezooCategoryColor = inlineColor;
   }
 
+  function playModeCracker(button, mode){
+    if(!button || (mode !== "food" && mode !== "special")) return;
+
+    const rect = button.getBoundingClientRect();
+    const burst = document.createElement("div");
+    burst.className = "cezooCrackerBurst";
+    burst.style.transform = `translate3d(${rect.left + rect.width / 2}px,${rect.top + rect.height * .42}px,0)`;
+
+    const colors = mode === "food"
+      ? ["#f06a18", "#ff9a3c", "#ffd166", "#ffffff"]
+      : ["#d92e7f", "#ff77b7", "#ffd1e7", "#ffffff"];
+
+    const fragment = document.createDocumentFragment();
+    const pieces = 10;
+    for(let i = 0; i < pieces; i += 1){
+      const piece = document.createElement("i");
+      piece.className = "cezooCrackerPiece";
+      const angle = (Math.PI * 2 * i) / pieces;
+      const distance = 18 + (i % 3) * 5;
+      piece.style.color = colors[i % colors.length];
+      piece.style.setProperty("--cx", `${Math.cos(angle) * distance}px`);
+      piece.style.setProperty("--cy", `${Math.sin(angle) * distance}px`);
+      piece.style.setProperty("--cr", `${(i * 47) % 180}deg`);
+      fragment.appendChild(piece);
+    }
+
+    burst.appendChild(fragment);
+    document.body.appendChild(burst);
+    burst.addEventListener("animationend", function(){ burst.remove(); }, {once:true});
+    window.setTimeout(function(){ burst.remove(); }, 450);
+  }
+
   function setMode(mode){
     if(!["cezoo","food","special"].includes(mode)) mode = "cezoo";
     if(mode === "cezoo") readCurrentCezooColor();
@@ -19455,7 +19521,11 @@ setInterval(() => {
   }
 
   buttons.forEach((button) => {
-    button.addEventListener("click", function(){ setMode(this.dataset.mode); });
+    button.addEventListener("click", function(){
+      const nextMode = this.dataset.mode;
+      playModeCracker(this, nextMode);
+      setMode(nextMode);
+    });
   });
 
   /* Keep every original CEZOO category colour change */
