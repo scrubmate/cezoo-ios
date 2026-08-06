@@ -6694,32 +6694,29 @@ body.location-page-open{ overflow:hidden !important; }
   white-space:nowrap;
 }
 
-/* One PNG follows the selected service and sits above its last letter:
+/* The PNG is anchored to the final letter itself:
    CEZOO = O, FOOD = D, SPECIAL = L */
+.cezooModeBtn .modeLastLetter{
+  position:relative;
+  display:inline-block;
+  z-index:31;
+}
+
 .cezooSittingImage{
   position:absolute;
   width:42px;
   height:42px;
   object-fit:contain;
-  bottom:27px;
-  z-index:30;
+  left:50%;
+  bottom:82%;
+  transform:translateX(-53%);
+  z-index:999;
   pointer-events:none;
   user-select:none;
   margin:0;
   padding:0;
-}
-
-/* Moved 3px more left */
-.cezooModeBtn[data-mode="cezoo"] .cezooSittingImage{
-  right:8px;
-}
-
-.cezooModeBtn[data-mode="food"] .cezooSittingImage{
-  right:13px;
-}
-
-.cezooModeBtn[data-mode="special"] .cezooSittingImage{
-  right:6px;
+  max-width:none;
+  overflow:visible;
 }
 
 .cezooModeBtn[data-mode="cezoo"] span{
@@ -6811,9 +6808,11 @@ body[data-cezoo-mode="special"] #topSection{
     height:38px;
     bottom:25px;
   }
-  .cezooModeBtn[data-mode="cezoo"] .cezooSittingImage{ right:2px; }
-  .cezooModeBtn[data-mode="food"] .cezooSittingImage{ right:7px; }
-  .cezooModeBtn[data-mode="special"] .cezooSittingImage{ right:0; }
+  .cezooSittingImage{
+    left:50%;
+    bottom:82%;
+    transform:translateX(-53%);
+  }
   .cezooModeBtn[data-mode="food"] span{font-size:25px;}
   .cezooModeBtn[data-mode="special"] span{font-size:22px;}
 }
@@ -7666,17 +7665,22 @@ body[data-cezoo-mode="special"] #topSection{
 
 <div class="cezooModeSwitch" role="tablist" aria-label="Cezoo services">
   <button class="cezooModeBtn" type="button" data-mode="cezoo" role="tab" aria-selected="true">
-    <span>CEZOO</span>
-    <img
-      class="cezooSittingImage"
-      src="update/sit.png"
-      alt=""
-      aria-hidden="true"
-      onerror="this.style.display='none'"
-    >
+    <span>CEZO<span class="modeLastLetter">O
+      <img
+        class="cezooSittingImage"
+        src="update/sit.png"
+        alt=""
+        aria-hidden="true"
+        onerror="this.style.display='none'"
+      >
+    </span></span>
   </button>
-  <button class="cezooModeBtn" type="button" data-mode="food" role="tab" aria-selected="false"><span>FOOD</span></button>
-  <button class="cezooModeBtn" type="button" data-mode="special" role="tab" aria-selected="false"><span>SPECIAL</span></button>
+  <button class="cezooModeBtn" type="button" data-mode="food" role="tab" aria-selected="false">
+    <span>FOO<span class="modeLastLetter">D</span></span>
+  </button>
+  <button class="cezooModeBtn" type="button" data-mode="special" role="tab" aria-selected="false">
+    <span>SPECIA<span class="modeLastLetter">L</span></span>
+  </button>
 </div>
 
 <div class="search-container">
@@ -19426,8 +19430,12 @@ setInterval(() => {
 
     /* Move the same PNG to the selected word:
        CEZOO -> last O, FOOD -> D, SPECIAL -> L */
-    if(sittingImage && activeButton && sittingImage.parentElement !== activeButton){
-      activeButton.appendChild(sittingImage);
+    const activeLastLetter = activeButton
+      ? activeButton.querySelector(".modeLastLetter")
+      : null;
+
+    if(sittingImage && activeLastLetter && sittingImage.parentElement !== activeLastLetter){
+      activeLastLetter.appendChild(sittingImage);
     }
 
     if(foodPage) foodPage.setAttribute("aria-hidden", mode === "food" ? "false" : "true");
