@@ -6650,10 +6650,11 @@ body.location-page-open{ overflow:hidden !important; }
 }
 
 
+
 /* =========================================================
    CEZOO / FOOD / SPECIAL TOP SWITCH
-   Only this block is added. Existing location/search/content
-   styles remain unchanged.
+   Existing location, search, categories and CEZOO content
+   are not changed.
 ========================================================= */
 .cezooModeSwitch{
   display:flex;
@@ -6681,15 +6682,8 @@ body.location-page-open{ overflow:hidden !important; }
   transition:background .22s ease, border-radius .22s ease, transform .18s ease;
 }
 
-.cezooModeBtn:active{
-  transform:scale(.98);
-}
-
-.cezooModeBtn span{
-  display:block;
-  line-height:1;
-  white-space:nowrap;
-}
+.cezooModeBtn:active{ transform:scale(.98); }
+.cezooModeBtn span{ display:block; line-height:1; white-space:nowrap; }
 
 .cezooModeBtn[data-mode="cezoo"] span{
   font-family:"Bungee",sans-serif;
@@ -6714,7 +6708,7 @@ body.location-page-open{ overflow:hidden !important; }
   letter-spacing:.1px;
 }
 
-/* Selected tab blends into its own section colour */
+/* Active tab merges with only the coloured top section */
 body[data-cezoo-mode="cezoo"] .cezooModeBtn[data-mode="cezoo"],
 body[data-cezoo-mode="food"] .cezooModeBtn[data-mode="food"],
 body[data-cezoo-mode="special"] .cezooModeBtn[data-mode="special"]{
@@ -6724,7 +6718,7 @@ body[data-cezoo-mode="special"] .cezooModeBtn[data-mode="special"]{
   border-radius:0;
 }
 
-/* Non-selected tabs stay as clean white boxes */
+/* Other two tabs stay white */
 body[data-cezoo-mode="cezoo"] .cezooModeBtn:not([data-mode="cezoo"]),
 body[data-cezoo-mode="food"] .cezooModeBtn:not([data-mode="food"]),
 body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"]){
@@ -6733,7 +6727,7 @@ body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"]){
   box-shadow:none;
 }
 
-/* Keep CEZOO's original search/categories/content untouched */
+/* Food and Special use their own empty content areas */
 body[data-cezoo-mode="food"] #topSection > .search-container,
 body[data-cezoo-mode="food"] #topSection > .categories,
 body[data-cezoo-mode="special"] #topSection > .search-container,
@@ -6748,8 +6742,9 @@ body[data-cezoo-mode="special"] #contentArea{
 
 .cezooModePage{
   display:none;
-  min-height:calc(100vh - 170px);
   width:100%;
+  min-height:0;
+  background:#fff;
 }
 
 body[data-cezoo-mode="food"] #cezooFoodPage,
@@ -6757,12 +6752,10 @@ body[data-cezoo-mode="special"] #cezooSpecialPage{
   display:block;
 }
 
-body[data-cezoo-mode="food"]{
-  background:#ffe4cc;
-}
-
+/* Colour stays only in the top section, never the whole body */
+body[data-cezoo-mode="food"],
 body[data-cezoo-mode="special"]{
-  background:#ffd8eb;
+  background:#fff !important;
 }
 
 body[data-cezoo-mode="food"] #topSection{
@@ -6774,16 +6767,8 @@ body[data-cezoo-mode="special"] #topSection{
 }
 
 @media(max-width:480px){
-  .cezooModeSwitch{
-    gap:8px;
-    padding:5px 10px 0;
-  }
-
-  .cezooModeBtn{
-    height:54px;
-    border-radius:14px 14px 10px 10px;
-  }
-
+  .cezooModeSwitch{ gap:8px; padding:5px 10px 0; }
+  .cezooModeBtn{ height:54px; border-radius:14px 14px 10px 10px; }
   .cezooModeBtn[data-mode="cezoo"] span{font-size:21px;}
   .cezooModeBtn[data-mode="food"] span{font-size:25px;}
   .cezooModeBtn[data-mode="special"] span{font-size:22px;}
@@ -7633,18 +7618,13 @@ body[data-cezoo-mode="special"] #topSection{
 </div>
 
 
-<div class="cezooModeSwitch" role="tablist" aria-label="Cezoo services">
-  <button class="cezooModeBtn" type="button" data-mode="cezoo" role="tab" aria-selected="true">
-    <span>CEZOO</span>
-  </button>
-  <button class="cezooModeBtn" type="button" data-mode="food" role="tab" aria-selected="false">
-    <span>FOOD</span>
-  </button>
-  <button class="cezooModeBtn" type="button" data-mode="special" role="tab" aria-selected="false">
-    <span>SPECIAL</span>
-  </button>
-</div>
 
+
+<div class="cezooModeSwitch" role="tablist" aria-label="Cezoo services">
+  <button class="cezooModeBtn" type="button" data-mode="cezoo" role="tab" aria-selected="true"><span>CEZOO</span></button>
+  <button class="cezooModeBtn" type="button" data-mode="food" role="tab" aria-selected="false"><span>FOOD</span></button>
+  <button class="cezooModeBtn" type="button" data-mode="special" role="tab" aria-selected="false"><span>SPECIAL</span></button>
+</div>
 
 <div class="search-container">
 
@@ -7812,7 +7792,8 @@ body[data-cezoo-mode="special"] #topSection{
 
 
 
-<!-- Separate empty pages. Add Food and Special content inside these blocks. -->
+
+<!-- Add Food and Special content only inside these separate sections. -->
 <section id="cezooFoodPage" class="cezooModePage" aria-hidden="true"></section>
 <section id="cezooSpecialPage" class="cezooModePage" aria-hidden="true"></section>
 
@@ -19350,6 +19331,7 @@ setInterval(() => {
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
+
 <script>
 (function(){
   "use strict";
@@ -19371,21 +19353,13 @@ setInterval(() => {
       cezooCategoryColor = activeCategory.getAttribute("data-color") || cezooCategoryColor;
       return;
     }
-
     const inlineColor = topSection.style.background;
-    if(inlineColor){
-      cezooCategoryColor = inlineColor;
-    }
+    if(inlineColor) cezooCategoryColor = inlineColor;
   }
 
   function setMode(mode){
-    if(!["cezoo","food","special"].includes(mode)){
-      mode = "cezoo";
-    }
-
-    if(mode === "cezoo"){
-      readCurrentCezooColor();
-    }
+    if(!["cezoo","food","special"].includes(mode)) mode = "cezoo";
+    if(mode === "cezoo") readCurrentCezooColor();
 
     document.body.setAttribute("data-cezoo-mode", mode);
 
@@ -19394,13 +19368,8 @@ setInterval(() => {
       button.setAttribute("aria-selected", active ? "true" : "false");
     });
 
-    if(foodPage){
-      foodPage.setAttribute("aria-hidden", mode === "food" ? "false" : "true");
-    }
-
-    if(specialPage){
-      specialPage.setAttribute("aria-hidden", mode === "special" ? "false" : "true");
-    }
+    if(foodPage) foodPage.setAttribute("aria-hidden", mode === "food" ? "false" : "true");
+    if(specialPage) specialPage.setAttribute("aria-hidden", mode === "special" ? "false" : "true");
 
     if(topSection){
       if(mode === "cezoo"){
@@ -19412,25 +19381,19 @@ setInterval(() => {
       }
     }
 
-    try{
-      localStorage.setItem(MODE_KEY, mode);
-    }catch(error){}
+    try{ localStorage.setItem(MODE_KEY, mode); }catch(error){}
   }
 
   buttons.forEach((button) => {
-    button.addEventListener("click", function(){
-      setMode(this.dataset.mode);
-    });
+    button.addEventListener("click", function(){ setMode(this.dataset.mode); });
   });
 
-  /* Preserve the original CEZOO category colour changes */
+  /* Keep every original CEZOO category colour change */
   if(topSection){
     topSection.addEventListener("click", function(event){
       const category = event.target.closest(".cat-item[data-color]");
       if(!category) return;
-
       cezooCategoryColor = category.getAttribute("data-color") || cezooCategoryColor;
-
       if(document.body.getAttribute("data-cezoo-mode") === "cezoo"){
         window.setTimeout(function(){
           topSection.style.setProperty("background", cezooCategoryColor, "important");
@@ -19442,9 +19405,7 @@ setInterval(() => {
   let initialMode = "cezoo";
   try{
     const savedMode = localStorage.getItem(MODE_KEY);
-    if(["cezoo","food","special"].includes(savedMode)){
-      initialMode = savedMode;
-    }
+    if(["cezoo","food","special"].includes(savedMode)) initialMode = savedMode;
   }catch(error){}
 
   setMode(initialMode);
