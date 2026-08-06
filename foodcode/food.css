@@ -9,12 +9,12 @@
   position:relative;
 
   width:100%;
-  height:160px;
+  height:170px;
 
   display:flex;
   align-items:center;
 
-  padding:16px 18px 16px 24px;
+  padding:16px 18px;
 
   background:#DCFCE7;
 
@@ -30,27 +30,16 @@
   position:relative;
   z-index:5;
 
-  width:62%;
-  max-width:62%;
-
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  justify-content:center;
-
-  text-align:left;
+  max-width:64%;
 }
-
-
-/* small "the" text */
 
 .tanukuThe{
   display:block;
 
-  margin:0 0 1px 2px;
+  margin-bottom:-2px;
 
   font-family:"DM Serif Display",serif;
-  font-size:14px;
+  font-size:15px;
   font-weight:400;
 
   line-height:1;
@@ -58,32 +47,26 @@
   color:#2f6746;
 }
 
-
-/* main heading */
-
 .tanukuFoodsText h1{
   margin:0;
 
   font-family:"DM Serif Display",serif;
-  font-size:40px;
+  font-size:42px;
   font-weight:400;
 
-  line-height:.95;
-  letter-spacing:-.9px;
+  line-height:1;
+  letter-spacing:-.8px;
 
   color:#2f6746;
 
   white-space:nowrap;
 }
 
-
-/* subtitle */
-
 .tanukuFoodsText p{
-  margin:9px 0 0 2px;
+  margin-top:9px;
 
   font-family:"Inter",sans-serif;
-  font-size:12px;
+  font-size:14px;
   font-weight:400;
 
   line-height:1.2;
@@ -96,7 +79,7 @@
 .tanukuFoodStars{
   margin-left:5px;
 
-  font-size:8px;
+  font-size:9px;
   letter-spacing:2px;
 
   color:#639174;
@@ -115,8 +98,8 @@
 
   z-index:3;
 
-  width:195px;
-  height:142px;
+  width:220px;
+  height:155px;
 
   display:flex;
   align-items:flex-end;
@@ -142,12 +125,12 @@
   position:absolute;
   z-index:1;
 
-  width:40px;
+  width:44px;
   height:5px;
 
   border-radius:20px;
 
-  background:rgba(255,255,255,.16);
+  background:rgba(255,255,255,.18);
 
   pointer-events:none;
 }
@@ -161,42 +144,39 @@
 
   border-radius:50%;
 
-  background:rgba(255,255,255,.16);
+  background:rgba(255,255,255,.18);
 }
 
 .tanukuCloud::before{
   left:8px;
 
-  width:11px;
-  height:8px;
+  width:12px;
+  height:9px;
 }
 
 .tanukuCloud::after{
   left:18px;
 
-  width:15px;
-  height:11px;
+  width:16px;
+  height:12px;
 }
 
 .cloud1{
-  top:20px;
-  left:48%;
-
-  transform:scale(.82);
+  top:22px;
+  left:47%;
+  transform:scale(.9);
 }
 
 .cloud2{
-  top:67px;
+  top:74px;
   left:57%;
-
-  transform:scale(.62);
+  transform:scale(.7);
 }
 
 .cloud3{
-  bottom:20px;
-  left:45%;
-
-  transform:scale(.72);
+  bottom:22px;
+  left:44%;
+  transform:scale(.8);
 }
 
 
@@ -207,52 +187,43 @@
 @media(max-width:600px){
 
   .tanukuFoodsBanner{
-    height:135px;
-
-    padding:13px 10px 13px 18px;
+    height:145px;
+    padding:13px 14px;
   }
 
   .tanukuFoodsText{
-    width:66%;
     max-width:66%;
   }
 
   .tanukuThe{
-    margin-left:1px;
-
-    font-size:11px;
+    font-size:12px;
   }
 
   .tanukuFoodsText h1{
     font-size:31px;
-
-    line-height:.96;
-    letter-spacing:-.6px;
+    letter-spacing:-.5px;
   }
 
   .tanukuFoodsText p{
     margin-top:7px;
-    margin-left:1px;
-
-    font-size:9px;
+    font-size:10px;
   }
 
   .tanukuFoodStars{
     margin-left:3px;
-
-    font-size:6px;
+    font-size:7px;
     letter-spacing:1px;
   }
 
   .tanukuFoodsImageWrap{
-    right:2px;
+    right:3px;
 
-    width:132px;
-    height:116px;
+    width:145px;
+    height:126px;
   }
 
   .tanukuCloud{
-    width:32px;
+    width:35px;
     height:4px;
   }
 
@@ -267,36 +238,30 @@
   }
 
   .cloud1{
-    top:14px;
-    left:49%;
+    top:15px;
+    left:48%;
   }
 
   .cloud2{
-    top:55px;
+    top:60px;
     left:59%;
   }
 
   .cloud3{
-    bottom:15px;
-    left:47%;
+    bottom:16px;
+    left:46%;
   }
 }
 
 
-/* =================================
-   VERY SMALL MOBILE
-================================= */
-
 @media(max-width:370px){
 
   .tanukuFoodsBanner{
-    height:125px;
-
-    padding-left:15px;
+    height:132px;
   }
 
   .tanukuThe{
-    font-size:10px;
+    font-size:11px;
   }
 
   .tanukuFoodsText h1{
@@ -304,11 +269,11 @@
   }
 
   .tanukuFoodsText p{
-    font-size:8px;
+    font-size:9px;
   }
 
   .tanukuFoodsImageWrap{
-    width:118px;
-    height:106px;
+    width:126px;
+    height:112px;
   }
 }
