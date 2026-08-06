@@ -6818,55 +6818,38 @@ body[data-cezoo-mode="special"] #topSection{
 }
 
 
-/* Tiny lightweight decorations on the two inactive services.
-   Only two symbols are animated, so tab switching stays smooth. */
-.cezooModeBtn::before,
-.cezooModeBtn::after{
-  position:absolute;
-  pointer-events:none;
-  z-index:40;
-  opacity:0;
-  line-height:1;
-  will-change:transform,opacity;
-}
-
+/* Soft heart background on the two inactive service boxes.
+   No balloons and no floating foreground icons. */
 .cezooModeBtn::before{
-  content:"♥";
-  left:10px;
-  top:8px;
-  font-size:11px;
-  color:#ff5b9a;
-}
-
-.cezooModeBtn::after{
-  content:"🎈";
-  right:9px;
-  top:7px;
-  font-size:12px;
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  z-index:1;
+  opacity:0;
+  background-image:
+    radial-gradient(circle at 18% 28%, rgba(255,91,154,.16) 0 2px, transparent 2.6px),
+    radial-gradient(circle at 23% 28%, rgba(255,91,154,.16) 0 2px, transparent 2.6px),
+    radial-gradient(circle at 20.5% 33%, rgba(255,91,154,.16) 0 3px, transparent 3.6px),
+    radial-gradient(circle at 72% 62%, rgba(217,46,127,.13) 0 2px, transparent 2.6px),
+    radial-gradient(circle at 77% 62%, rgba(217,46,127,.13) 0 2px, transparent 2.6px),
+    radial-gradient(circle at 74.5% 67%, rgba(217,46,127,.13) 0 3px, transparent 3.6px);
+  background-repeat:no-repeat;
+  transition:opacity .2s ease;
 }
 
 body[data-cezoo-mode="cezoo"] .cezooModeBtn:not([data-mode="cezoo"])::before,
-body[data-cezoo-mode="cezoo"] .cezooModeBtn:not([data-mode="cezoo"])::after,
 body[data-cezoo-mode="food"] .cezooModeBtn:not([data-mode="food"])::before,
-body[data-cezoo-mode="food"] .cezooModeBtn:not([data-mode="food"])::after,
-body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"])::before,
-body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"])::after{
-  opacity:.9;
-  animation:cezooMiniFloat 1.8s ease-in-out infinite alternate;
+body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"])::before{
+  opacity:1;
 }
 
-.cezooModeBtn::after{ animation-delay:.35s !important; }
-
-@keyframes cezooMiniFloat{
-  from{ transform:translate3d(0,0,0) scale(.95); }
-  to{ transform:translate3d(0,-3px,0) scale(1.05); }
+.cezooModeBtn > span,
+.cezooModeBtn .modeLastLetter{
+  position:relative;
+  z-index:3;
 }
-
-@media (prefers-reduced-motion:reduce){
-  .cezooModeBtn::before,
-  .cezooModeBtn::after{ animation:none !important; }
-}
-
 
 /* Small one-time cracker burst for FOOD and SPECIAL.
    It is GPU-only, non-blocking and removed immediately after the animation. */
