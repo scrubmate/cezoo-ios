@@ -6818,38 +6818,68 @@ body[data-cezoo-mode="special"] #topSection{
 }
 
 
-/* Tiny static heart decorations on the two inactive services.
-   Balloon removed; sitting image and all other behavior stay unchanged. */
+/* Lightweight pink-heart background effect for the two inactive white tabs.
+   The sitting image and all other behavior stay unchanged. */
+.cezooModeBtn span{
+  position:relative;
+  z-index:3;
+}
+
 .cezooModeBtn::before,
 .cezooModeBtn::after{
+  content:"♥";
   position:absolute;
+  top:-14px;
   pointer-events:none;
-  z-index:40;
+  z-index:1;
   opacity:0;
   line-height:1;
-  content:"♥";
-  color:#ff5b9a;
+  color:#ff9fc8;
+  will-change:transform,opacity;
 }
 
 .cezooModeBtn::before{
-  left:10px;
-  top:8px;
-  font-size:11px;
+  left:18%;
+  font-size:13px;
 }
 
 .cezooModeBtn::after{
-  right:9px;
-  top:7px;
-  font-size:11px;
+  right:17%;
+  font-size:10px;
 }
 
 body[data-cezoo-mode="cezoo"] .cezooModeBtn:not([data-mode="cezoo"])::before,
-body[data-cezoo-mode="cezoo"] .cezooModeBtn:not([data-mode="cezoo"])::after,
 body[data-cezoo-mode="food"] .cezooModeBtn:not([data-mode="food"])::before,
+body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"])::before{
+  animation:cezooHeartFall 3.2s linear infinite;
+}
+
+body[data-cezoo-mode="cezoo"] .cezooModeBtn:not([data-mode="cezoo"])::after,
 body[data-cezoo-mode="food"] .cezooModeBtn:not([data-mode="food"])::after,
-body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"])::before,
 body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"])::after{
-  opacity:.9;
+  animation:cezooHeartFall 3.2s linear 1.55s infinite;
+}
+
+@keyframes cezooHeartFall{
+  0%{
+    transform:translate3d(0,-4px,0) rotate(-8deg);
+    opacity:0;
+  }
+  16%{ opacity:.34; }
+  84%{ opacity:.25; }
+  100%{
+    transform:translate3d(5px,74px,0) rotate(10deg);
+    opacity:0;
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .cezooModeBtn::before,
+  .cezooModeBtn::after{
+    animation:none !important;
+    opacity:.18;
+    top:12px;
+  }
 }
 
 
