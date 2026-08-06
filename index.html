@@ -6685,6 +6685,25 @@ body.location-page-open{ overflow:hidden !important; }
 .cezooModeBtn:active{ transform:scale(.98); }
 .cezooModeBtn span{ display:block; line-height:1; white-space:nowrap; }
 
+/* Optional PNG sitting on the last O of CEZOO.
+   Add your transparent PNG at: images/cezoo-sitting.png */
+.cezooModeBtn[data-mode="cezoo"]{
+  position:relative;
+  overflow:visible;
+}
+
+.cezooSittingImage{
+  position:absolute;
+  width:42px;
+  height:42px;
+  object-fit:contain;
+  right:12px;
+  bottom:30px;
+  z-index:3;
+  pointer-events:none;
+  user-select:none;
+}
+
 .cezooModeBtn[data-mode="cezoo"] span{
   font-family:"Bungee",sans-serif;
   font-size:24px;
@@ -6770,6 +6789,12 @@ body[data-cezoo-mode="special"] #topSection{
   .cezooModeSwitch{ gap:8px; padding:5px 10px 0; }
   .cezooModeBtn{ height:54px; border-radius:14px 14px 10px 10px; }
   .cezooModeBtn[data-mode="cezoo"] span{font-size:21px;}
+  .cezooSittingImage{
+    width:38px;
+    height:38px;
+    right:8px;
+    bottom:28px;
+  }
   .cezooModeBtn[data-mode="food"] span{font-size:25px;}
   .cezooModeBtn[data-mode="special"] span{font-size:22px;}
 }
@@ -7621,7 +7646,16 @@ body[data-cezoo-mode="special"] #topSection{
 
 
 <div class="cezooModeSwitch" role="tablist" aria-label="Cezoo services">
-  <button class="cezooModeBtn" type="button" data-mode="cezoo" role="tab" aria-selected="true"><span>CEZOO</span></button>
+  <button class="cezooModeBtn" type="button" data-mode="cezoo" role="tab" aria-selected="true">
+    <span>CEZOO</span>
+    <img
+      class="cezooSittingImage"
+      src="update/sit.png"
+      alt=""
+      aria-hidden="true"
+      onerror="this.style.display='none'"
+    >
+  </button>
   <button class="cezooModeBtn" type="button" data-mode="food" role="tab" aria-selected="false"><span>FOOD</span></button>
   <button class="cezooModeBtn" type="button" data-mode="special" role="tab" aria-selected="false"><span>SPECIAL</span></button>
 </div>
