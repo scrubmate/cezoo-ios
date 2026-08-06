@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500&display=swap');
+
+
+/* =================================
+   TANUKU FOODS BANNER
+================================= */
+
+.tanukuFoodsBanner{
+  position:relative;
+
+  width:100%;
+  height:160px;
+
+  display:flex;
+  align-items:center;
+
+  padding:16px 18px;
+
+  background:#DCFCE7;
+
+  overflow:hidden;
+}
+
+
+/* =================================
+   LEFT TEXT
+================================= */
+
+.tanukuFoodsText{
+  position:relative;
+  z-index:5;
+
+  max-width:62%;
+}
+
+.tanukuThe{
+  display:block;
+
+  margin-bottom:-2px;
+
+  font-family:"DM Serif Display",serif;
+  font-size:13px;
+  font-weight:400;
+
+  line-height:1;
+
+  color:#2f6746;
+}
+
+.tanukuFoodsText h1{
+  margin:0;
+
+  font-family:"DM Serif Display",serif;
+  font-size:36px;
+  font-weight:400;
+
+  line-height:1;
+  letter-spacing:-.7px;
+
+  color:#2f6746;
+
+  white-space:nowrap;
+}
+
+.tanukuFoodsText p{
+  margin-top:8px;
+
+  font-family:"Inter",sans-serif;
+  font-size:12px;
+  font-weight:400;
+
+  line-height:1.2;
+
+  color:#426f53;
+
+  white-space:nowrap;
+}
+
+.tanukuFoodStars{
+  margin-left:5px;
+
+  font-size:8px;
+  letter-spacing:2px;
+
+  color:#639174;
+}
+
+
+/* =================================
+   RIGHT IMAGE
+================================= */
+
+.tanukuFoodsImageWrap{
+  position:absolute;
+
+  right:8px;
+  bottom:0;
+
+  z-index:3;
+
+  width:205px;
+  height:145px;
+
+  display:flex;
+  align-items:flex-end;
+  justify-content:flex-end;
+}
+
+.tanukuFoodsImageWrap img{
+  display:block;
+
+  width:100%;
+  height:100%;
+
+  object-fit:contain;
+  object-position:right bottom;
+}
+
+
+/* =================================
+   SMALL SOFT CLOUDS
+================================= */
+
+.tanukuCloud{
+  position:absolute;
+  z-index:1;
+
+  width:42px;
+  height:5px;
+
+  border-radius:20px;
+
+  background:rgba(255,255,255,.20);
+
+  pointer-events:none;
+}
+
+.tanukuCloud::before,
+.tanukuCloud::after{
+  content:"";
+
+  position:absolute;
+  bottom:1px;
+
+  border-radius:50%;
+
+  background:rgba(255,255,255,.20);
+}
+
+.tanukuCloud::before{
+  left:8px;
+
+  width:12px;
+  height:9px;
+}
+
+.tanukuCloud::after{
+  left:18px;
+
+  width:16px;
+  height:12px;
+}
+
+.cloud1{
+  top:22px;
+  left:47%;
+  transform:scale(.85);
+}
+
+.cloud2{
+  top:70px;
+  left:57%;
+  transform:scale(.65);
+}
+
+.cloud3{
+  bottom:22px;
+  left:44%;
+  transform:scale(.75);
+}
+
+
+/* =================================
+   MOBILE
+================================= */
+
+@media(max-width:600px){
+
+  .tanukuFoodsBanner{
+    height:135px;
+    padding:13px 14px;
+  }
+
+  .tanukuFoodsText{
+    max-width:65%;
+  }
+
+  .tanukuThe{
+    font-size:10px;
+  }
+
+  .tanukuFoodsText h1{
+    font-size:27px;
+    letter-spacing:-.5px;
+  }
+
+  .tanukuFoodsText p{
+    margin-top:6px;
+    font-size:9px;
+  }
+
+  .tanukuFoodStars{
+    margin-left:3px;
+    font-size:6px;
+    letter-spacing:1px;
+  }
+
+  .tanukuFoodsImageWrap{
+    right:3px;
+
+    width:135px;
+    height:118px;
+  }
+
+  .tanukuCloud{
+    width:34px;
+    height:4px;
+  }
+
+  .tanukuCloud::before{
+    width:9px;
+    height:7px;
+  }
+
+  .tanukuCloud::after{
+    width:12px;
+    height:9px;
+  }
+
+  .cloud1{
+    top:15px;
+    left:48%;
+  }
+
+  .cloud2{
+    top:57px;
+    left:59%;
+  }
+
+  .cloud3{
+    bottom:16px;
+    left:46%;
+  }
+}
+
+
+@media(max-width:370px){
+
+  .tanukuFoodsBanner{
+    height:125px;
+  }
+
+  .tanukuFoodsText h1{
+    font-size:24px;
+  }
+
+  .tanukuFoodsText p{
+    font-size:8px;
+  }
+
+  .tanukuFoodsImageWrap{
+    width:120px;
+    height:108px;
+  }
+}
