@@ -6765,27 +6765,21 @@ body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"]){
   isolation:isolate;
 }
 
-/* Soft full pink-heart background on the two inactive tabs.
-   One lightweight pseudo-element only, so there is no lag. */
+/* One simple moving pink heart inside each inactive tab.
+   No circle, no extra box, and no additional background layer. */
 .cezooModeBtn::before{
-  content:"♥  ♡  ♥  ♡  ♥  ♡  ♥  ♡";
+  content:"♥";
   position:absolute;
-  inset:3px;
-  border-radius:13px 13px 9px 9px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  color:rgba(255,116,174,.22);
+  left:18%;
+  top:50%;
+  color:rgba(255,105,160,.25);
   font-family:Arial,sans-serif;
-  font-size:18px;
-  letter-spacing:8px;
+  font-size:25px;
   line-height:1;
-  white-space:nowrap;
-  z-index:-1;
+  z-index:1;
   opacity:0;
   pointer-events:none;
-  transform:translate3d(-8px,2px,0);
+  transform:translate3d(0,-50%,0);
   will-change:transform;
 }
 
@@ -6793,11 +6787,7 @@ body[data-cezoo-mode="cezoo"] .cezooModeBtn:not([data-mode="cezoo"])::before,
 body[data-cezoo-mode="food"] .cezooModeBtn:not([data-mode="food"])::before,
 body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"])::before{
   opacity:1;
-  background:
-    radial-gradient(circle at 18% 28%, rgba(255,182,213,.20) 0 10px, transparent 11px),
-    radial-gradient(circle at 72% 70%, rgba(255,218,234,.34) 0 13px, transparent 14px),
-    linear-gradient(135deg, rgba(255,255,255,.96), rgba(255,244,249,.92));
-  animation:cezooHeartDrift 5.5s ease-in-out infinite alternate;
+  animation:cezooHeartDrift 4.8s ease-in-out infinite alternate;
 }
 
 .cezooModeBtn > span,
@@ -6807,8 +6797,8 @@ body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"])::before
 }
 
 @keyframes cezooHeartDrift{
-  from{ transform:translate3d(-8px,2px,0); }
-  to{ transform:translate3d(8px,-2px,0); }
+  from{ transform:translate3d(0,-50%,0); }
+  to{ transform:translate3d(42px,-50%,0); }
 }
 
 @media (prefers-reduced-motion:reduce){
