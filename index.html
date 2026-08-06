@@ -6694,32 +6694,29 @@ body.location-page-open{ overflow:hidden !important; }
   white-space:nowrap;
 }
 
-/* One PNG follows the selected service and sits above its last letter:
+/* The PNG is anchored to the final letter itself:
    CEZOO = O, FOOD = D, SPECIAL = L */
+.cezooModeBtn .modeLastLetter{
+  position:relative;
+  display:inline-block;
+  z-index:31;
+}
+
 .cezooSittingImage{
   position:absolute;
   width:42px;
   height:42px;
   object-fit:contain;
-  bottom:27px;
-  z-index:30;
+  left:50%;
+  bottom:49%;
+  transform:translateX(-42%);
+  z-index:9999;
   pointer-events:none;
   user-select:none;
   margin:0;
   padding:0;
-}
-
-/* Moved 3px more left */
-.cezooModeBtn[data-mode="cezoo"] .cezooSittingImage{
-  right:8px;
-}
-
-.cezooModeBtn[data-mode="food"] .cezooSittingImage{
-  right:13px;
-}
-
-.cezooModeBtn[data-mode="special"] .cezooSittingImage{
-  right:6px;
+  max-width:none;
+  overflow:visible;
 }
 
 .cezooModeBtn[data-mode="cezoo"] span{
@@ -6762,47 +6759,6 @@ body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"]){
   background:#fff;
   border:0;
   box-shadow:none;
-  isolation:isolate;
-}
-
-/* One simple moving pink heart inside each inactive tab.
-   No circle, no extra box, and no additional background layer. */
-.cezooModeBtn::before{
-  content:"♥";
-  position:absolute;
-  left:18%;
-  top:50%;
-  color:rgba(255,105,160,.25);
-  font-family:Arial,sans-serif;
-  font-size:25px;
-  line-height:1;
-  z-index:1;
-  opacity:0;
-  pointer-events:none;
-  transform:translate3d(0,-50%,0);
-  will-change:transform;
-}
-
-body[data-cezoo-mode="cezoo"] .cezooModeBtn:not([data-mode="cezoo"])::before,
-body[data-cezoo-mode="food"] .cezooModeBtn:not([data-mode="food"])::before,
-body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"])::before{
-  opacity:1;
-  animation:cezooHeartDrift 4.8s ease-in-out infinite alternate;
-}
-
-.cezooModeBtn > span,
-.cezooModeBtn > .cezooSittingImage{
-  position:relative;
-  z-index:5;
-}
-
-@keyframes cezooHeartDrift{
-  from{ transform:translate3d(0,-50%,0); }
-  to{ transform:translate3d(42px,-50%,0); }
-}
-
-@media (prefers-reduced-motion:reduce){
-  .cezooModeBtn::before{ animation:none !important; }
 }
 
 /* Food and Special use their own empty content areas */
@@ -6852,11 +6808,82 @@ body[data-cezoo-mode="special"] #topSection{
     height:38px;
     bottom:25px;
   }
-  .cezooModeBtn[data-mode="cezoo"] .cezooSittingImage{ right:2px; }
-  .cezooModeBtn[data-mode="food"] .cezooSittingImage{ right:7px; }
-  .cezooModeBtn[data-mode="special"] .cezooSittingImage{ right:0; }
+  .cezooSittingImage{
+    left:50%;
+    bottom:49%;
+    transform:translateX(-42%);
+  }
   .cezooModeBtn[data-mode="food"] span{font-size:25px;}
   .cezooModeBtn[data-mode="special"] span{font-size:22px;}
+}
+
+
+/* Tiny static heart decorations on the two inactive services.
+   Balloon removed; sitting image and all other behavior stay unchanged. */
+.cezooModeBtn::before,
+.cezooModeBtn::after{
+  position:absolute;
+  pointer-events:none;
+  z-index:40;
+  opacity:0;
+  line-height:1;
+  content:"♥";
+  color:#ff5b9a;
+}
+
+.cezooModeBtn::before{
+  left:10px;
+  top:8px;
+  font-size:11px;
+}
+
+.cezooModeBtn::after{
+  right:9px;
+  top:7px;
+  font-size:11px;
+}
+
+body[data-cezoo-mode="cezoo"] .cezooModeBtn:not([data-mode="cezoo"])::before,
+body[data-cezoo-mode="cezoo"] .cezooModeBtn:not([data-mode="cezoo"])::after,
+body[data-cezoo-mode="food"] .cezooModeBtn:not([data-mode="food"])::before,
+body[data-cezoo-mode="food"] .cezooModeBtn:not([data-mode="food"])::after,
+body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"])::before,
+body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"])::after{
+  opacity:.9;
+}
+
+
+/* Small one-time cracker burst for FOOD and SPECIAL.
+   It is GPU-only, non-blocking and removed immediately after the animation. */
+.cezooCrackerBurst{
+  position:fixed;
+  left:0;
+  top:0;
+  width:1px;
+  height:1px;
+  z-index:100000;
+  pointer-events:none;
+  contain:layout style paint;
+}
+.cezooCrackerPiece{
+  position:absolute;
+  width:5px;
+  height:5px;
+  border-radius:2px;
+  background:currentColor;
+  transform:translate3d(0,0,0) scale(.7);
+  opacity:1;
+  animation:cezooCrackerPop 320ms cubic-bezier(.2,.75,.3,1) forwards;
+  will-change:transform,opacity;
+}
+@keyframes cezooCrackerPop{
+  to{
+    transform:translate3d(var(--cx),var(--cy),0) rotate(var(--cr)) scale(1);
+    opacity:0;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .cezooCrackerPiece{animation-duration:1ms;}
 }
 
 </style>
@@ -7707,17 +7734,22 @@ body[data-cezoo-mode="special"] #topSection{
 
 <div class="cezooModeSwitch" role="tablist" aria-label="Cezoo services">
   <button class="cezooModeBtn" type="button" data-mode="cezoo" role="tab" aria-selected="true">
-    <span>CEZOO</span>
-    <img
-      class="cezooSittingImage"
-      src="update/sit.png"
-      alt=""
-      aria-hidden="true"
-      onerror="this.style.display='none'"
-    >
+    <span>CEZO<span class="modeLastLetter">O
+      <img
+        class="cezooSittingImage"
+        src="update/sit.png"
+        alt=""
+        aria-hidden="true"
+        onerror="this.style.display='none'"
+      >
+    </span></span>
   </button>
-  <button class="cezooModeBtn" type="button" data-mode="food" role="tab" aria-selected="false"><span>FOOD</span></button>
-  <button class="cezooModeBtn" type="button" data-mode="special" role="tab" aria-selected="false"><span>SPECIAL</span></button>
+  <button class="cezooModeBtn" type="button" data-mode="food" role="tab" aria-selected="false">
+    <span>FOO<span class="modeLastLetter">D</span></span>
+  </button>
+  <button class="cezooModeBtn" type="button" data-mode="special" role="tab" aria-selected="false">
+    <span>SPECIA<span class="modeLastLetter">L</span></span>
+  </button>
 </div>
 
 <div class="search-container">
@@ -19452,6 +19484,40 @@ setInterval(() => {
     if(inlineColor) cezooCategoryColor = inlineColor;
   }
 
+  function playModeCracker(button, mode){
+    if(!button || !["cezoo","food","special"].includes(mode)) return;
+
+    const rect = button.getBoundingClientRect();
+    const burst = document.createElement("div");
+    burst.className = "cezooCrackerBurst";
+    burst.style.transform = `translate3d(${rect.left + rect.width / 2}px,${rect.top + rect.height * .42}px,0)`;
+
+    const colors = mode === "cezoo"
+      ? ["#0c8f43", "#4ade80", "#bbf7d0", "#ffffff"]
+      : mode === "food"
+        ? ["#f06a18", "#ff9a3c", "#ffd166", "#ffffff"]
+        : ["#d92e7f", "#ff77b7", "#ffd1e7", "#ffffff"];
+
+    const fragment = document.createDocumentFragment();
+    const pieces = 10;
+    for(let i = 0; i < pieces; i += 1){
+      const piece = document.createElement("i");
+      piece.className = "cezooCrackerPiece";
+      const angle = (Math.PI * 2 * i) / pieces;
+      const distance = 18 + (i % 3) * 5;
+      piece.style.color = colors[i % colors.length];
+      piece.style.setProperty("--cx", `${Math.cos(angle) * distance}px`);
+      piece.style.setProperty("--cy", `${Math.sin(angle) * distance}px`);
+      piece.style.setProperty("--cr", `${(i * 47) % 180}deg`);
+      fragment.appendChild(piece);
+    }
+
+    burst.appendChild(fragment);
+    document.body.appendChild(burst);
+    burst.addEventListener("animationend", function(){ burst.remove(); }, {once:true});
+    window.setTimeout(function(){ burst.remove(); }, 450);
+  }
+
   function setMode(mode){
     if(!["cezoo","food","special"].includes(mode)) mode = "cezoo";
     if(mode === "cezoo") readCurrentCezooColor();
@@ -19467,8 +19533,12 @@ setInterval(() => {
 
     /* Move the same PNG to the selected word:
        CEZOO -> last O, FOOD -> D, SPECIAL -> L */
-    if(sittingImage && activeButton && sittingImage.parentElement !== activeButton){
-      activeButton.appendChild(sittingImage);
+    const activeLastLetter = activeButton
+      ? activeButton.querySelector(".modeLastLetter")
+      : null;
+
+    if(sittingImage && activeLastLetter && sittingImage.parentElement !== activeLastLetter){
+      activeLastLetter.appendChild(sittingImage);
     }
 
     if(foodPage) foodPage.setAttribute("aria-hidden", mode === "food" ? "false" : "true");
@@ -19488,7 +19558,11 @@ setInterval(() => {
   }
 
   buttons.forEach((button) => {
-    button.addEventListener("click", function(){ setMode(this.dataset.mode); });
+    button.addEventListener("click", function(){
+      const nextMode = this.dataset.mode;
+      playModeCracker(this, nextMode);
+      setMode(nextMode);
+    });
   });
 
   /* Keep every original CEZOO category colour change */
