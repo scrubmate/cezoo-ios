@@ -3526,245 +3526,7 @@ position:relative;
 }
 /* ================= MINI CLOSED BOARD ================= */
 
-.kanuruBanner{
-    position:relative;
-}
 
-/* BOTH SIGNS */
-
-.kanuruMiniBoard{
-    position:absolute;
-    top:4px;
-
-    width:clamp(48px, 16vw, 72px);
-    height:clamp(54px, 18vw, 78px);
-
-    z-index:30;
-
-    transform-origin:top center;
-    animation:kanuruMiniSwing 2.8s ease-in-out infinite;
-
-    pointer-events:none;
-}
-
-/* LEFT EDGE */
-
-.kanuruMiniLeft{
-    left:clamp(3px, 1.5vw, 8px);
-}
-
-/* RIGHT EDGE */
-
-.kanuruMiniRight{
-    right:clamp(3px, 1.5vw, 8px);
-}
-
-/* TOP HOOK */
-
-.kanuruMiniHook{
-    position:absolute;
-    top:0;
-    left:50%;
-
-    transform:translateX(-50%);
-
-    width:clamp(5px, 1.8vw, 7px);
-    height:clamp(5px, 1.8vw, 7px);
-
-    border-radius:50%;
-
-    background:linear-gradient(
-        180deg,
-        #ffffff,
-        #8b8b8b
-    );
-
-    border:1px solid #555;
-
-    box-shadow:0 1px 2px rgba(0,0,0,.22);
-}
-
-/* WIRES */
-
-.kanuruMiniWireLeft,
-.kanuruMiniWireRight{
-    position:absolute;
-    top:clamp(5px, 1.8vw, 7px);
-
-    width:1.5px;
-    height:clamp(27px, 8vw, 38px);
-
-    background:#555;
-
-    transform-origin:top center;
-}
-
-.kanuruMiniWireLeft{
-    left:50%;
-    transform:rotate(30deg);
-}
-
-.kanuruMiniWireRight{
-    right:50%;
-    transform:rotate(-30deg);
-}
-
-/* BOARD */
-
-.kanuruMiniBox{
-    position:absolute;
-    left:50%;
-    bottom:0;
-
-    transform:translateX(-50%);
-
-    width:86%;
-    height:38%;
-
-    min-height:23px;
-    max-height:30px;
-
-    background:linear-gradient(
-        180deg,
-        #ff7474 0%,
-        #ef4444 50%,
-        #c92525 100%
-    );
-
-    border:clamp(1px, .5vw, 2px) solid #991b1b;
-    border-radius:clamp(5px, 2vw, 8px);
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    box-shadow:
-        0 3px 6px rgba(0,0,0,.18),
-        inset 0 1px 1px rgba(255,255,255,.25);
-}
-
-.kanuruMiniBox::before{
-    content:"";
-
-    position:absolute;
-    inset:2px;
-
-    border:1px solid rgba(255,255,255,.48);
-    border-radius:clamp(3px, 1.4vw, 5px);
-
-    pointer-events:none;
-}
-
-/* BOLTS */
-
-.kanuruMiniBoltLeft,
-.kanuruMiniBoltRight{
-    position:absolute;
-    top:3px;
-
-    width:clamp(4px, 1.3vw, 5px);
-    height:clamp(4px, 1.3vw, 5px);
-
-    border-radius:50%;
-
-    background:radial-gradient(
-        circle at 35% 35%,
-        #ffffff,
-        #cccccc 60%,
-        #777777
-    );
-
-    border:1px solid #777;
-}
-
-.kanuruMiniBoltLeft{
-    left:4px;
-}
-
-.kanuruMiniBoltRight{
-    right:4px;
-}
-
-/* TEXT */
-
-.kanuruMiniBox span{
-    position:relative;
-    z-index:2;
-
-    color:#ffffff;
-
-    font-size:clamp(6px, 2vw, 8px);
-    font-weight:900;
-    line-height:1;
-
-    letter-spacing:.35px;
-
-    white-space:nowrap;
-
-    text-shadow:0 1px 1px rgba(0,0,0,.25);
-}
-
-.kanuruMiniBox span::after{
-    content:"";
-
-    position:absolute;
-    left:0;
-    right:0;
-    bottom:-2px;
-
-    height:1px;
-
-    background:#ffffff;
-}
-
-/* LEFT AND RIGHT MOVE OPPOSITE */
-
-.kanuruMiniLeft{
-    animation-delay:0s;
-}
-
-.kanuruMiniRight{
-    animation-delay:-1.4s;
-}
-
-/* SWING */
-
-@keyframes kanuruMiniSwing{
-    0%{
-        transform:rotate(-4deg);
-    }
-
-    50%{
-        transform:rotate(4deg);
-    }
-
-    100%{
-        transform:rotate(-4deg);
-    }
-}
-
-/* VERY SMALL MOBILE */
-
-@media(max-width:360px){
-
-    .kanuruMiniBoard{
-        top:3px;
-        width:46px;
-        height:53px;
-    }
-
-    .kanuruMiniLeft{
-        left:2px;
-    }
-
-    .kanuruMiniRight{
-        right:2px;
-    }
-
-    .kanuruMiniBox span{
-        font-size:6px;
-    }
-}
 .logo img{
   width:80%;
   height:80%;
@@ -6651,132 +6413,273 @@ body.location-page-open{ overflow:hidden !important; }
 
 
 
-/* =====================================================
-   CEZOO / FOOD / SPECIALS TOP SWITCH
-   True Zepto-style joined active tab.
-===================================================== */
-.cezooTopSwitchWrap{
-  --cezoo-switch-theme:#ff9fcf;
-  --cezoo-active-fill:color-mix(in srgb,var(--cezoo-switch-theme) 68%,white 32%);
-  width:100%;
-  padding:8px 14px 20px;
+/* =========================================================
+   CEZOO / FOOD / SPECIAL TOP SWITCH
+   Existing location, search, categories and CEZOO content
+   are not changed.
+========================================================= */
+.cezooModeSwitch{
+  display:flex;
+  align-items:flex-end;
+  gap:10px;
+  padding:6px 14px 0;
+  position:relative;
+  z-index:20;
+}
+
+.cezooModeBtn{
+  flex:1 1 0;
+  min-width:0;
+  height:58px;
+  position:relative;
+  overflow:visible;
+  border:0;
+  outline:0;
+  border-radius:16px 16px 12px 12px;
+  background:#fff;
+  box-shadow:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .22s ease, border-radius .22s ease, transform .18s ease;
+}
+
+.cezooModeBtn:active{
+  transform:scale(.98);
+}
+
+.cezooModeBtn span{
+  display:block;
+  line-height:1;
+  white-space:nowrap;
+}
+
+/* The PNG is anchored to the final letter itself:
+   CEZOO = O, FOOD = D, SPECIAL = L */
+.cezooModeBtn .modeLastLetter{
+  position:relative;
+  display:inline-block;
+  z-index:31;
+}
+
+.cezooSittingImage{
+  position:absolute;
+  width:42px;
+  height:42px;
+  object-fit:contain;
+  left:50%;
+  bottom:49%;
+  transform:translateX(-42%);
+  z-index:9999;
+  pointer-events:none;
+  user-select:none;
+  margin:0;
+  padding:0;
+  max-width:none;
   overflow:visible;
 }
-.cezooTopSwitch{
+
+.cezooModeBtn[data-mode="cezoo"] span{
+  font-family:"Bungee",sans-serif;
+  font-size:24px;
+  color:#0c8f43;
+  letter-spacing:.2px;
+}
+
+.cezooModeBtn[data-mode="food"] span{
+  font-family:"Baloo 2",sans-serif;
+  font-size:28px;
+  font-weight:800;
+  color:#f06a18;
+  letter-spacing:.1px;
+}
+
+.cezooModeBtn[data-mode="special"] span{
+  font-family:"Fredoka",sans-serif;
+  font-size:25px;
+  font-weight:700;
+  color:#d92e7f;
+  letter-spacing:.1px;
+}
+
+/* Active tab merges with only the coloured top section */
+body[data-cezoo-mode="cezoo"] .cezooModeBtn[data-mode="cezoo"],
+body[data-cezoo-mode="food"] .cezooModeBtn[data-mode="food"],
+body[data-cezoo-mode="special"] .cezooModeBtn[data-mode="special"]{
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  border-radius:0;
+}
+
+/* Other two tabs stay white */
+body[data-cezoo-mode="cezoo"] .cezooModeBtn:not([data-mode="cezoo"]),
+body[data-cezoo-mode="food"] .cezooModeBtn:not([data-mode="food"]),
+body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"]){
+  background:#fff;
+  border:0;
+  box-shadow:none;
+}
+
+/* Food and Special use their own empty content areas */
+body[data-cezoo-mode="food"] #topSection > .search-container,
+body[data-cezoo-mode="food"] #topSection > .categories,
+body[data-cezoo-mode="special"] #topSection > .search-container,
+body[data-cezoo-mode="special"] #topSection > .categories{
+  display:none !important;
+}
+
+body[data-cezoo-mode="food"] #contentArea,
+body[data-cezoo-mode="special"] #contentArea{
+  display:none !important;
+}
+
+.cezooModePage{
+  display:none;
   width:100%;
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:10px;
-  align-items:start;
+  min-height:0;
+  background:#fff;
+}
+body[data-cezoo-mode="food"] #cezooFoodPage,
+body[data-cezoo-mode="special"] #cezooSpecialPage{
+  display:block;
+}
+
+/* Colour stays only in the top section, never the whole body */
+body[data-cezoo-mode="food"],
+body[data-cezoo-mode="special"]{
+  background:#fff !important;
+}
+
+body[data-cezoo-mode="food"] #topSection{
+  background:#DCFCE7 !important;
+}
+
+body[data-cezoo-mode="special"] #topSection{
+  background:#ffd8eb !important;
+}
+
+@media(max-width:480px){
+  .cezooModeSwitch{ gap:8px; padding:5px 10px 0; }
+  .cezooModeBtn{ height:54px; border-radius:14px 14px 10px 10px; }
+  .cezooModeBtn[data-mode="cezoo"] span{font-size:21px;}
+  .cezooSittingImage{
+    width:38px;
+    height:38px;
+    bottom:25px;
+  }
+  .cezooSittingImage{
+    left:50%;
+    bottom:49%;
+    transform:translateX(-42%);
+  }
+  .cezooModeBtn[data-mode="food"] span{font-size:25px;}
+  .cezooModeBtn[data-mode="special"] span{font-size:22px;}
+}
+
+
+/* Lightweight pink-heart background effect for the two inactive white tabs.
+   The sitting image and all other behavior stay unchanged. */
+.cezooModeBtn span{
   position:relative;
   z-index:3;
 }
-.cezooTopSwitchBtn{
-  position:relative;
-  min-width:0;
-  height:62px;
-  border:1.5px solid rgba(210,210,220,.75);
-  border-radius:18px;
-  background:rgba(255,255,255,.96);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:4px 8px;
-  cursor:pointer;
-  overflow:visible;
-  -webkit-tap-highlight-color:transparent;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.98),0 2px 7px rgba(0,0,0,.09);
-  transition:transform .18s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease,height .22s ease;
+
+.cezooModeBtn::before,
+.cezooModeBtn::after{
+  content:"♥";
+  position:absolute;
+  top:-14px;
+  pointer-events:none;
   z-index:1;
-}
-.cezooTopSwitchBtn:active{transform:scale(.97)}
-
-/* Simple active box only: no zoom, no merge, no cut shape. */
-.cezooTopSwitchBtn.active{
-  height:62px;
-  margin-bottom:0;
-  padding-bottom:4px;
-  background:var(--cezoo-active-fill)!important;
-  border-color:rgba(255,255,255,.85)!important;
-  border-radius:18px!important;
-  box-shadow:0 3px 10px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.92)!important;
-  transform:none!important;
-  z-index:2;
-}
-.cezooTopSwitchBtn.active::before,
-.cezooTopSwitchBtn.active::after{content:none!important;display:none!important}
-.switchLabel,.switchSubLabel{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative;z-index:2}
-.cezooTopSwitchBtn[data-tab="cezoo"] .switchLabel{font-family:'Bungee',sans-serif;font-size:clamp(17px,4.8vw,24px);font-weight:400;line-height:1;letter-spacing:0;color:#159447}
-.cezooTopSwitchBtn[data-tab="cezoo"] .switchSubLabel{margin-top:4px;font-family:'Inter',sans-serif;font-size:8px;font-weight:700;letter-spacing:.8px;color:#287a45;text-transform:uppercase}
-.cezooTopSwitchBtn[data-tab="food"] .switchLabel{font-family:'Fredoka','Baloo 2',sans-serif;font-size:clamp(17px,4.5vw,23px);font-weight:700;line-height:1;letter-spacing:-.3px;color:#ef6c24}
-.cezooTopSwitchBtn[data-tab="food"] .switchSubLabel{margin-top:4px;font-family:'Poppins',sans-serif;font-size:8px;font-weight:600;letter-spacing:.35px;color:#b74e15}
-.cezooTopSwitchBtn[data-tab="specials"] .switchLabel{font-family:Georgia,'Times New Roman',serif;font-size:clamp(14px,3.65vw,20px);font-weight:800;font-style:italic;line-height:1;letter-spacing:-.45px;color:#c02675}
-.cezooTopSwitchBtn[data-tab="specials"] .switchSubLabel{margin-top:4px;font-family:'Poppins',sans-serif;font-size:8px;font-weight:600;letter-spacing:.35px;color:#9f185c}
-
-/* Sparkles stay inside the SPECIALS tab only. */
-.tabSparkle{position:absolute;width:4px;height:4px;background:#fff;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.28),0 0 9px rgba(192,38,117,.5);opacity:0;pointer-events:none;z-index:1}
-.cezooTopSwitchBtn[data-tab="specials"].active .tabSparkle{animation:tabSparkleMove 2.4s ease-in-out infinite}
-.tabSparkle::before,.tabSparkle::after{content:"";position:absolute;left:50%;top:50%;background:#fff;transform:translate(-50%,-50%);border-radius:20px}
-.tabSparkle::before{width:1px;height:10px}.tabSparkle::after{width:10px;height:1px}
-.tabSparkle.ts1{left:12%;top:20%;animation-delay:0s}.tabSparkle.ts2{right:12%;top:18%;animation-delay:.55s}.tabSparkle.ts3{right:22%;bottom:15%;animation-delay:1.1s}.tabSparkle.ts4{left:25%;bottom:12%;animation-delay:1.65s}
-@keyframes tabSparkleMove{0%,100%{opacity:.25;transform:scale(.65) rotate(0)}50%{opacity:1;transform:scale(1.05) rotate(45deg)}}
-
-@media(max-width:480px){
-  .cezooTopSwitchWrap{padding:7px 9px 18px}
-  .cezooTopSwitch{gap:7px}
-  .cezooTopSwitchBtn{height:58px;border-radius:16px;padding:4px}
-  .cezooTopSwitchBtn.active{height:58px;margin-bottom:0;padding-bottom:4px;border-radius:16px!important;transform:none!important}
-  .cezooTopSwitchBtn[data-tab="cezoo"] .switchLabel,.cezooTopSwitchBtn[data-tab="food"] .switchLabel{font-size:15px}
-  .cezooTopSwitchBtn[data-tab="specials"] .switchLabel{font-size:13px}
-}
-@media(max-width:360px){
-  .cezooTopSwitchWrap{padding-left:10px;padding-right:10px}
-  .cezooTopSwitch{gap:7px}
-  .cezooTopSwitchBtn{height:58px;padding-left:5px;padding-right:5px}
-  .cezooTopSwitchBtn.active{height:58px;transform:none!important}
-  .cezooTopSwitchBtn[data-tab="cezoo"] .switchLabel,.cezooTopSwitchBtn[data-tab="food"] .switchLabel{font-size:16px}
-  .cezooTopSwitchBtn[data-tab="specials"] .switchLabel{font-size:12.5px}
+  opacity:0;
+  line-height:1;
+  color:#ff9fc8;
+  will-change:transform,opacity;
 }
 
-/* ===== MAIN MODE SEPARATION ===== */
-html,body{transition:background-color .28s ease}
-body.cezoo-mode,body.food-mode,body.specials-mode{background:#fff}
-.modeOnlyPanel{display:none;min-height:calc(100vh - 180px);padding:26px 18px 130px;align-items:flex-start;justify-content:center;text-align:center;position:relative;overflow:hidden;background:#fff}
-.modeOnlyInner{width:min(620px,100%);margin:0 auto;padding:30px 18px;border-radius:24px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.94);box-shadow:0 14px 35px rgba(0,0,0,.07);position:relative;z-index:2}
-.modeOnlyTitle{margin:0;font-size:clamp(28px,8vw,44px);line-height:1;font-weight:900}
-.modeOnlyText{margin:12px 0 0;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;line-height:1.6;color:#666}
-.modeCustomContent{margin-top:22px;min-height:120px;padding:18px;border:2px dashed rgba(0,0,0,.13);border-radius:18px;background:rgba(255,255,255,.55);font-family:'Inter',sans-serif;font-size:13px;font-weight:700;color:#777;display:flex;align-items:center;justify-content:center}
-#foodOnlyPanel{background:#fff}
-#foodOnlyPanel .modeOnlyTitle{font-family:'Fredoka','Baloo 2',sans-serif;color:#ef6c24}
-#specialsOnlyPanel{background:#fff}
-#specialsOnlyPanel .modeOnlyTitle{font-family:Georgia,'Times New Roman',serif;font-style:italic;color:#c02675}
-body.food-mode #foodOnlyPanel{display:flex}
-body.specials-mode #specialsOnlyPanel{display:flex}
-body.food-mode #contentArea,body.specials-mode #contentArea,body.food-mode #serviceUnavailableState,body.specials-mode #serviceUnavailableState,body.food-mode .floatBarWrap,body.specials-mode .floatBarWrap,body.food-mode .bottom-nav,body.specials-mode .bottom-nav{display:none!important}
-body.food-mode #topSection>.search-container,body.specials-mode #topSection>.search-container,body.food-mode #topSection>.categories,body.specials-mode #topSection>.categories{display:none!important}
-body.cezoo-mode #foodOnlyPanel,body.cezoo-mode #specialsOnlyPanel{display:none!important}
-@media(max-width:480px){
-  .cezooTopSwitchWrap{padding:7px 9px 17px}
-  .cezooTopSwitch{gap:7px}
-  .cezooTopSwitchBtn{height:58px;border-radius:16px;padding:4px}
-  .cezooTopSwitchBtn.active{border-radius:16px!important;transform:none!important}
-  .cezooTopSwitchBtn[data-tab="cezoo"] .switchLabel,.cezooTopSwitchBtn[data-tab="food"] .switchLabel{font-size:15px}
-  .cezooTopSwitchBtn[data-tab="specials"] .switchLabel{font-size:13px}
-  .switchSubLabel{font-size:6.8px!important;letter-spacing:.15px!important}
-  .modeOnlyPanel{padding-top:30px}
-  .modeOnlyInner{padding:28px 14px;border-radius:22px}
+.cezooModeBtn::before{
+  left:18%;
+  font-size:13px;
 }
-@media(max-width:370px){
-  .cezooTopSwitchWrap{padding-left:10px;padding-right:10px}
-  .cezooTopSwitch{gap:7px}
-  .cezooTopSwitchBtn{height:58px;padding-left:5px;padding-right:5px}
-  .cezooTopSwitchBtn[data-tab="cezoo"] .switchLabel,.cezooTopSwitchBtn[data-tab="food"] .switchLabel{font-size:16px}
-  .cezooTopSwitchBtn[data-tab="specials"] .switchLabel{font-size:12.5px}
-  .switchSubLabel{font-size:7px!important}
+
+.cezooModeBtn::after{
+  right:17%;
+  font-size:10px;
+}
+
+body[data-cezoo-mode="cezoo"] .cezooModeBtn:not([data-mode="cezoo"])::before,
+body[data-cezoo-mode="food"] .cezooModeBtn:not([data-mode="food"])::before,
+body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"])::before{
+  animation:cezooHeartFall 3.2s linear infinite;
+}
+
+body[data-cezoo-mode="cezoo"] .cezooModeBtn:not([data-mode="cezoo"])::after,
+body[data-cezoo-mode="food"] .cezooModeBtn:not([data-mode="food"])::after,
+body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"])::after{
+  animation:cezooHeartFall 3.2s linear 1.55s infinite;
+}
+
+@keyframes cezooHeartFall{
+  0%{
+    transform:translate3d(0,-4px,0) rotate(-8deg);
+    opacity:0;
+  }
+  16%{ opacity:.34; }
+  84%{ opacity:.25; }
+  100%{
+    transform:translate3d(5px,74px,0) rotate(10deg);
+    opacity:0;
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .cezooModeBtn::before,
+  .cezooModeBtn::after{
+    animation:none !important;
+    opacity:.18;
+    top:12px;
+  }
+}
+
+
+/* Small one-time cracker burst for FOOD and SPECIAL.
+   It is GPU-only, non-blocking and removed immediately after the animation. */
+.cezooCrackerBurst{
+  position:fixed;
+  left:0;
+  top:0;
+  width:1px;
+  height:1px;
+  z-index:100000;
+  pointer-events:none;
+  contain:layout style paint;
+}
+.cezooCrackerPiece{
+  position:absolute;
+  width:5px;
+  height:5px;
+  border-radius:2px;
+  background:currentColor;
+  transform:translate3d(0,0,0) scale(.7);
+  opacity:1;
+  animation:cezooCrackerPop 320ms cubic-bezier(.2,.75,.3,1) forwards;
+  will-change:transform,opacity;
+}
+@keyframes cezooCrackerPop{
+  to{
+    transform:translate3d(var(--cx),var(--cy),0) rotate(var(--cr)) scale(1);
+    opacity:0;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .cezooCrackerPiece{animation-duration:1ms;}
 }
 
 </style>
+<link rel="stylesheet" href="foodcode/food.css">
 <link rel="stylesheet" href="delete.css">
 <link rel="stylesheet" href="shimmers.css">
 <link rel="stylesheet" href="search.css">
@@ -6787,6 +6690,7 @@ body.cezoo-mode #foodOnlyPanel,body.cezoo-mode #specialsOnlyPanel{display:none!i
 <link rel="stylesheet" href="help.css">
 <link rel="stylesheet" href="banners.css">
 <style id="cezooOpeningLoaderStyles">
+  
 .cezooLoaderPage{
       position:fixed;
       inset:0;
@@ -7261,80 +7165,6 @@ body.cezoo-mode #foodOnlyPanel,body.cezoo-mode #specialsOnlyPanel{display:none!i
   to{opacity:1;transform:translate3d(0,0,0)}
 }
 </style>
-
-<style id="cezooTransparentTabsFinal">
-/* FINAL: selected tab blends into the current section colour; other tabs stay white. */
-.cezooTopSwitchWrap{
-  padding:7px 12px 12px !important;
-  background:transparent !important;
-}
-.cezooTopSwitch{
-  gap:8px !important;
-  align-items:stretch !important;
-}
-.cezooTopSwitchBtn{
-  height:58px !important;
-  min-height:58px !important;
-  margin:0 !important;
-  padding:5px 6px !important;
-  border:0 !important;
-  border-radius:14px !important;
-  background:#fff !important;
-  box-shadow:none !important;
-  -webkit-backdrop-filter:none !important;
-  backdrop-filter:none !important;
-  transform:none !important;
-  transition:background .22s ease,border-radius .22s ease,transform .16s ease !important;
-}
-.cezooTopSwitchBtn.active{
-  background:transparent !important;
-  border:0 !important;
-  border-radius:0 !important;
-  box-shadow:none !important;
-  transform:none !important;
-}
-.cezooTopSwitchBtn:active{
-  transform:scale(.985) !important;
-}
-.cezooTopSwitchBtn.active::before,
-.cezooTopSwitchBtn.active::after{
-  content:none !important;
-  display:none !important;
-}
-.cezooTopSwitchBtn[data-tab="cezoo"]{color:#159447 !important;}
-.cezooTopSwitchBtn[data-tab="food"]{color:#ef6c24 !important;}
-.cezooTopSwitchBtn[data-tab="specials"]{color:#c02675 !important;}
-.cezooTopSwitchBtn[data-tab="cezoo"] .switchLabel{
-  font-size:18px !important;
-}
-.cezooTopSwitchBtn[data-tab="food"] .switchLabel{
-  font-family:'Baloo 2','Fredoka',sans-serif !important;
-  font-size:20px !important;
-  font-weight:800 !important;
-  letter-spacing:.2px !important;
-}
-.cezooTopSwitchBtn[data-tab="specials"] .switchLabel{
-  font-size:15px !important;
-}
-.switchSubLabel{
-  font-size:7.5px !important;
-  margin-top:3px !important;
-}
-@media(max-width:370px){
-  .cezooTopSwitchWrap{padding-left:9px !important;padding-right:9px !important;}
-  .cezooTopSwitch{gap:6px !important;}
-  .cezooTopSwitchBtn,
-  .cezooTopSwitchBtn.active{
-    height:56px !important;
-    min-height:56px !important;
-    padding:4px !important;
-  }
-  .cezooTopSwitchBtn[data-tab="cezoo"] .switchLabel{font-size:17px !important;}
-  .cezooTopSwitchBtn[data-tab="food"] .switchLabel{font-size:19px !important;}
-  .cezooTopSwitchBtn[data-tab="specials"] .switchLabel{font-size:14px !important;}
-  .switchSubLabel{font-size:7px !important;}
-}
-</style>
 </head>
 
 <body>
@@ -7694,28 +7524,27 @@ body.cezoo-mode #foodOnlyPanel,body.cezoo-mode #specialsOnlyPanel{display:none!i
 </div>
 
 
-<!-- CEZOO / FOOD / SPECIALS TOP SWITCH -->
-<div class="cezooTopSwitchWrap">
-  <div class="cezooTopSwitch" role="tablist" aria-label="Cezoo sections">
-    <button class="cezooTopSwitchBtn active" type="button" data-tab="cezoo" onclick="openCezooMainTab('cezoo', this)" aria-selected="true">
-      <span class="switchLabel">CEZOO</span>
-      <span class="switchSubLabel">Groceries</span>
-    </button>
 
-    <button class="cezooTopSwitchBtn" type="button" data-tab="food" onclick="openCezooMainTab('food', this)" aria-selected="false">
-      <span class="switchLabel">FOOD</span>
-      <span class="switchSubLabel">Meals near you</span>
-    </button>
 
-    <button class="cezooTopSwitchBtn" type="button" data-tab="specials" onclick="openCezooMainTab('specials', this)" aria-selected="false">
-      <span class="tabSparkle ts1"></span><span class="tabSparkle ts2"></span>
-      <span class="tabSparkle ts3"></span><span class="tabSparkle ts4"></span>
-      <span class="switchLabel">SPECIALS</span>
-      <span class="switchSubLabel">Offers &amp; surprises</span>
-    </button>
-  </div>
+<div class="cezooModeSwitch" role="tablist" aria-label="Cezoo services">
+  <button class="cezooModeBtn" type="button" data-mode="cezoo" role="tab" aria-selected="true">
+    <span>CEZO<span class="modeLastLetter">O
+      <img
+        class="cezooSittingImage"
+        src="update/sit.png"
+        alt=""
+        aria-hidden="true"
+        onerror="this.style.display='none'"
+      >
+    </span></span>
+  </button>
+  <button class="cezooModeBtn" type="button" data-mode="food" role="tab" aria-selected="false">
+    <span>FOO<span class="modeLastLetter">D</span></span>
+  </button>
+  <button class="cezooModeBtn" type="button" data-mode="special" role="tab" aria-selected="false">
+    <span>SPECIA<span class="modeLastLetter">L</span></span>
+  </button>
 </div>
-
 
 <div class="search-container">
 
@@ -7855,33 +7684,6 @@ body.cezoo-mode #foodOnlyPanel,body.cezoo-mode #specialsOnlyPanel{display:none!i
 </div>
 
 
-<!-- FOOD CONTENT: paste your complete Food HTML inside #foodCustomContent -->
-<section id="foodOnlyPanel" class="modeOnlyPanel" aria-hidden="true">
-  <div class="modeOnlyInner">
-    <h2 class="modeOnlyTitle">FOOD</h2>
-    <p class="modeOnlyText">Only food items will come here.</p>
-
-    <div id="foodCustomContent" class="modeCustomContent">
-      <!-- ENTER YOUR FOOD CONTENT HERE -->
-      Enter your Food content here
-    </div>
-  </div>
-</section>
-
-<!-- SPECIALS CONTENT: paste your complete Specials HTML inside #specialsCustomContent -->
-<section id="specialsOnlyPanel" class="modeOnlyPanel" aria-hidden="true">
-  <div class="modeOnlyInner">
-    <h2 class="modeOnlyTitle">SPECIALS</h2>
-    <p class="modeOnlyText">Special offers, gifts and surprises will come here.</p>
-
-    <div id="specialsCustomContent" class="modeCustomContent">
-      <!-- ENTER YOUR SPECIALS CONTENT HERE -->
-      Enter your Specials content here
-    </div>
-  </div>
-</section>
-
-
 <section id="serviceUnavailableState" aria-live="polite" aria-hidden="true">
   <div class="serviceUnavailablePanel">
     <div class="serviceUnavailableVisual" aria-hidden="true">
@@ -7909,6 +7711,48 @@ body.cezoo-mode #foodOnlyPanel,body.cezoo-mode #specialsOnlyPanel{display:none!i
 </section>
 
 
+
+
+<!-- Add Food and Special content only inside these separate sections. -->
+<section id="cezooFoodPage" class="cezooModePage" aria-hidden="true">
+<section id="tanukuFoodsBanner" class="tanukuFoodsBanner">
+
+  <!-- 3 small clouds -->
+  <span class="tanukuCloud cloud1"></span>
+  <span class="tanukuCloud cloud2"></span>
+  <span class="tanukuCloud cloud3"></span>
+
+  <!-- Left content -->
+  <div class="tanukuFoodsText">
+
+    <span class="tanukuThe">the</span>
+
+    <h1>Tanuku Foods</h1>
+
+    <p>
+      Food that feels local
+      <span class="tanukuFoodStars">✣ ✣ ✣</span>
+    </p>
+
+  </div>
+
+  <!-- Right image -->
+  <div class="tanukuFoodsImageWrap">
+    <img
+      id="tanukuFoodsImage"
+      src="foods/tnk.png"
+      alt="Tanuku Foods"
+      draggable="false"
+    >
+  </div>
+
+</section>
+</section>
+<section id="cezooSpecialPage" class="cezooModePage" aria-hidden="true">
+
+  
+</section>
+
 <div id="contentArea">
 
     <!-- all contnet-->
@@ -7918,39 +7762,8 @@ body.cezoo-mode #foodOnlyPanel,body.cezoo-mode #specialsOnlyPanel{display:none!i
 
   
 <section class="kanuruBanner" id="kanuruBanner">
-<!-- LEFT HANGING BOARD -->
-<div class="kanuruMiniBoard kanuruMiniLeft">
 
-    <div class="kanuruMiniHook"></div>
 
-    <div class="kanuruMiniWireLeft"></div>
-    <div class="kanuruMiniWireRight"></div>
-
-    <div class="kanuruMiniBox">
-        <div class="kanuruMiniBoltLeft"></div>
-        <div class="kanuruMiniBoltRight"></div>
-
-        <span>CLOSED</span>
-    </div>
-
-</div>
-
-<!-- RIGHT HANGING BOARD -->
-<div class="kanuruMiniBoard kanuruMiniRight">
-
-    <div class="kanuruMiniHook"></div>
-
-    <div class="kanuruMiniWireLeft"></div>
-    <div class="kanuruMiniWireRight"></div>
-
-    <div class="kanuruMiniBox">
-        <div class="kanuruMiniBoltLeft"></div>
-        <div class="kanuruMiniBoltRight"></div>
-
-        <span>CLOSED</span>
-    </div>
-
-</div>
  <div class="kanuruCreamBox">
 
     <div class="IceShapeShimmer"></div>
@@ -13956,6 +13769,7 @@ body.cezoo-mode #foodOnlyPanel,body.cezoo-mode #specialsOnlyPanel{display:none!i
 <script src="main.js?v=7"></script>
 <script src="banners.js?v=7"></script>
 <script src="game.js?v=2"></script>
+<script src="foodcode/food.js"></script>
 <script src="help.js"></script>
 <script src="orderstatus.js"></script>
 <script src="payment.js"></script>
@@ -19445,75 +19259,133 @@ setInterval(() => {
 
 
 <script>
-/* =====================================================
-   CEZOO / FOOD / SPECIALS SWITCH HANDLER
-===================================================== */
 (function(){
-  let cezooSavedTopColor = '';
+  "use strict";
 
-  function getCurrentTopColor(topSection){
-    if(!topSection) return '#ff9fcf';
-    return topSection.style.background || topSection.style.backgroundColor || getComputedStyle(topSection).backgroundColor || '#ff9fcf';
-  }
+  const MODE_KEY = "cezooSelectedTopMode";
+  const topSection = document.getElementById("topSection");
+  const buttons = Array.from(document.querySelectorAll(".cezooModeBtn"));
+  const foodPage = document.getElementById("cezooFoodPage");
+  const specialPage = document.getElementById("cezooSpecialPage");
+  const sittingImage = document.querySelector(".cezooSittingImage");
 
-  function syncMergedTabColor(color){
-    const wrap = document.querySelector('.cezooTopSwitchWrap');
-    if(wrap) wrap.style.setProperty('--cezoo-switch-theme', color || '#ff9fcf');
-  }
+  let cezooCategoryColor =
+    (topSection && getComputedStyle(topSection).backgroundColor) ||
+    "rgb(255, 159, 207)";
 
-  window.openCezooMainTab = function(tabName, clickedButton){
-    const buttons = document.querySelectorAll('.cezooTopSwitchBtn');
-    const topSection = document.getElementById('topSection');
-    const foodPanel = document.getElementById('foodOnlyPanel');
-    const specialsPanel = document.getElementById('specialsOnlyPanel');
-
-    buttons.forEach(function(button){
-      const isActive = button === clickedButton;
-      button.classList.toggle('active', isActive);
-      button.setAttribute('aria-selected', isActive ? 'true' : 'false');
-    });
-
-    document.body.classList.remove('cezoo-mode','food-mode','specials-mode');
-    document.body.classList.add(tabName + '-mode');
-
-    if(foodPanel) foodPanel.setAttribute('aria-hidden', tabName === 'food' ? 'false' : 'true');
-    if(specialsPanel) specialsPanel.setAttribute('aria-hidden', tabName === 'specials' ? 'false' : 'true');
-
-    if(tabName === 'cezoo'){
-      const restored = cezooSavedTopColor || (topSection && topSection.dataset.cezooLastColor) || 'rgb(255, 159, 207)';
-      if(topSection) topSection.style.background = restored;
-      syncMergedTabColor(restored);
+  function readCurrentCezooColor(){
+    if(!topSection) return;
+    const activeCategory = topSection.querySelector(".cat-item.active[data-color]");
+    if(activeCategory){
+      cezooCategoryColor = activeCategory.getAttribute("data-color") || cezooCategoryColor;
       return;
     }
+    const inlineColor = topSection.style.background;
+    if(inlineColor) cezooCategoryColor = inlineColor;
+  }
 
-    if(topSection && !cezooSavedTopColor){
-      cezooSavedTopColor = getCurrentTopColor(topSection);
-      topSection.dataset.cezooLastColor = cezooSavedTopColor;
+  function playModeCracker(button, mode){
+    if(!button || !["cezoo","food","special"].includes(mode)) return;
+
+    const rect = button.getBoundingClientRect();
+    const burst = document.createElement("div");
+    burst.className = "cezooCrackerBurst";
+    burst.style.transform = `translate3d(${rect.left + rect.width / 2}px,${rect.top + rect.height * .42}px,0)`;
+
+    const colors = mode === "cezoo"
+      ? ["#0c8f43", "#4ade80", "#bbf7d0", "#ffffff"]
+      : mode === "food"
+        ? ["#f06a18", "#ff9a3c", "#ffd166", "#ffffff"]
+        : ["#d92e7f", "#ff77b7", "#ffd1e7", "#ffffff"];
+
+    const fragment = document.createDocumentFragment();
+    const pieces = 10;
+    for(let i = 0; i < pieces; i += 1){
+      const piece = document.createElement("i");
+      piece.className = "cezooCrackerPiece";
+      const angle = (Math.PI * 2 * i) / pieces;
+      const distance = 18 + (i % 3) * 5;
+      piece.style.color = colors[i % colors.length];
+      piece.style.setProperty("--cx", `${Math.cos(angle) * distance}px`);
+      piece.style.setProperty("--cy", `${Math.sin(angle) * distance}px`);
+      piece.style.setProperty("--cr", `${(i * 47) % 180}deg`);
+      fragment.appendChild(piece);
     }
 
-    const modeColor = tabName === 'food' ? '#ffe0c7' : '#f8cee4';
-    if(topSection) topSection.style.background = modeColor;
-    syncMergedTabColor(modeColor);
-  };
+    burst.appendChild(fragment);
+    document.body.appendChild(burst);
+    burst.addEventListener("animationend", function(){ burst.remove(); }, {once:true});
+    window.setTimeout(function(){ burst.remove(); }, 450);
+  }
 
-  document.addEventListener('DOMContentLoaded', function(){
-    document.body.classList.add('cezoo-mode');
-    const topSection = document.getElementById('topSection');
+  function setMode(mode){
+    if(!["cezoo","food","special"].includes(mode)) mode = "cezoo";
+    if(mode === "cezoo") readCurrentCezooColor();
+
+    document.body.setAttribute("data-cezoo-mode", mode);
+
+    let activeButton = null;
+    buttons.forEach((button) => {
+      const active = button.dataset.mode === mode;
+      button.setAttribute("aria-selected", active ? "true" : "false");
+      if(active) activeButton = button;
+    });
+
+    /* Move the same PNG to the selected word:
+       CEZOO -> last O, FOOD -> D, SPECIAL -> L */
+    const activeLastLetter = activeButton
+      ? activeButton.querySelector(".modeLastLetter")
+      : null;
+
+    if(sittingImage && activeLastLetter && sittingImage.parentElement !== activeLastLetter){
+      activeLastLetter.appendChild(sittingImage);
+    }
+
+    if(foodPage) foodPage.setAttribute("aria-hidden", mode === "food" ? "false" : "true");
+    if(specialPage) specialPage.setAttribute("aria-hidden", mode === "special" ? "false" : "true");
+
     if(topSection){
-      cezooSavedTopColor = getCurrentTopColor(topSection);
-      topSection.dataset.cezooLastColor = cezooSavedTopColor;
-      syncMergedTabColor(cezooSavedTopColor);
-
-      const observer = new MutationObserver(function(){
-        if(document.body.classList.contains('cezoo-mode')){
-          cezooSavedTopColor = getCurrentTopColor(topSection);
-          topSection.dataset.cezooLastColor = cezooSavedTopColor;
-          syncMergedTabColor(cezooSavedTopColor);
-        }
-      });
-      observer.observe(topSection,{attributes:true,attributeFilter:['style']});
+      if(mode === "cezoo"){
+        topSection.style.setProperty("background", cezooCategoryColor, "important");
+}else if(mode === "food"){
+  topSection.style.setProperty("background", "#DCFCE7", "important");
+}else{
+        topSection.style.setProperty("background", "#ffd8eb", "important");
+      }
     }
+
+    try{ localStorage.setItem(MODE_KEY, mode); }catch(error){}
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", function(){
+      const nextMode = this.dataset.mode;
+      playModeCracker(this, nextMode);
+      setMode(nextMode);
+    });
   });
+
+  /* Keep every original CEZOO category colour change */
+  if(topSection){
+    topSection.addEventListener("click", function(event){
+      const category = event.target.closest(".cat-item[data-color]");
+      if(!category) return;
+      cezooCategoryColor = category.getAttribute("data-color") || cezooCategoryColor;
+      if(document.body.getAttribute("data-cezoo-mode") === "cezoo"){
+        window.setTimeout(function(){
+          topSection.style.setProperty("background", cezooCategoryColor, "important");
+        }, 0);
+      }
+    });
+  }
+
+  let initialMode = "cezoo";
+  try{
+    const savedMode = localStorage.getItem(MODE_KEY);
+    if(["cezoo","food","special"].includes(savedMode)) initialMode = savedMode;
+  }catch(error){}
+
+  setMode(initialMode);
 })();
 </script>
 
