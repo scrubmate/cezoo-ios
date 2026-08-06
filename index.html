@@ -6554,7 +6554,7 @@ body[data-cezoo-mode="special"]{
 }
 
 body[data-cezoo-mode="food"] #topSection{
-  background:#ffe4cc !important;
+  background:#DCFCE7 !important;
 }
 
 body[data-cezoo-mode="special"] #topSection{
@@ -6679,6 +6679,7 @@ body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"])::after{
 }
 
 </style>
+<link rel="stylesheet" href="foodcode/food.css">
 <link rel="stylesheet" href="delete.css">
 <link rel="stylesheet" href="shimmers.css">
 <link rel="stylesheet" href="search.css">
@@ -6689,6 +6690,7 @@ body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"])::after{
 <link rel="stylesheet" href="help.css">
 <link rel="stylesheet" href="banners.css">
 <style id="cezooOpeningLoaderStyles">
+  
 .cezooLoaderPage{
       position:fixed;
       inset:0;
@@ -7712,8 +7714,44 @@ body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"])::after{
 
 
 <!-- Add Food and Special content only inside these separate sections. -->
-<section id="cezooFoodPage" class="cezooModePage" aria-hidden="true"></section>
-<section id="cezooSpecialPage" class="cezooModePage" aria-hidden="true"></section>
+<section id="cezooFoodPage" class="cezooModePage" aria-hidden="true">
+<section id="tanukuFoodsBanner" class="tanukuFoodsBanner">
+
+  <!-- 3 small clouds -->
+  <span class="tanukuCloud cloud1"></span>
+  <span class="tanukuCloud cloud2"></span>
+  <span class="tanukuCloud cloud3"></span>
+
+  <!-- Left content -->
+  <div class="tanukuFoodsText">
+
+    <span class="tanukuThe">the</span>
+
+    <h1>Tanuku Foods</h1>
+
+    <p>
+      Food that feels local
+      <span class="tanukuFoodStars">✣ ✣ ✣</span>
+    </p>
+
+  </div>
+
+  <!-- Right image -->
+  <div class="tanukuFoodsImageWrap">
+    <img
+      id="tanukuFoodsImage"
+      src="foods/ind.png"
+      alt="Tanuku Foods"
+      draggable="false"
+    >
+  </div>
+
+</section>
+</section>
+<section id="cezooSpecialPage" class="cezooModePage" aria-hidden="true">
+
+  
+</section>
 
 <div id="contentArea">
 
@@ -13731,6 +13769,7 @@ body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"])::after{
 <script src="main.js?v=7"></script>
 <script src="banners.js?v=7"></script>
 <script src="game.js?v=2"></script>
+<script src="foodcode/food.js"></script>
 <script src="help.js"></script>
 <script src="orderstatus.js"></script>
 <script src="payment.js"></script>
@@ -19308,9 +19347,9 @@ setInterval(() => {
     if(topSection){
       if(mode === "cezoo"){
         topSection.style.setProperty("background", cezooCategoryColor, "important");
-      }else if(mode === "food"){
-        topSection.style.setProperty("background", "#ffe4cc", "important");
-      }else{
+}else if(mode === "food"){
+  topSection.style.setProperty("background", "#DCFCE7", "important");
+}else{
         topSection.style.setProperty("background", "#ffd8eb", "important");
       }
     }
