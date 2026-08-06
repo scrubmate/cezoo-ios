@@ -6669,6 +6669,8 @@ body.location-page-open{ overflow:hidden !important; }
   flex:1 1 0;
   min-width:0;
   height:58px;
+  position:relative;
+  overflow:visible;
   border:0;
   outline:0;
   border-radius:16px 16px 12px 12px;
@@ -6685,24 +6687,25 @@ body.location-page-open{ overflow:hidden !important; }
 .cezooModeBtn:active{ transform:scale(.98); }
 .cezooModeBtn span{ display:block; line-height:1; white-space:nowrap; }
 
-/* Optional PNG sitting on the last O of CEZOO.
-   Add your transparent PNG at: images/cezoo-sitting.png */
-.cezooModeBtn[data-mode="cezoo"]{
-  position:relative;
-  overflow:visible;
-}
-
+/* One PNG follows the selected service and sits on its last letter:
+   CEZOO = O, FOOD = D, SPECIAL = L. */
 .cezooSittingImage{
   position:absolute;
   width:42px;
   height:42px;
   object-fit:contain;
-  right:12px;
-  bottom:30px;
-  z-index:3;
+  bottom:27px;
+  z-index:30;
   pointer-events:none;
   user-select:none;
+  margin:0;
+  padding:0;
 }
+
+/* No visible gap between the image and the final letter */
+.cezooModeBtn[data-mode="cezoo"] .cezooSittingImage{ right:5px; }
+.cezooModeBtn[data-mode="food"] .cezooSittingImage{ right:10px; }
+.cezooModeBtn[data-mode="special"] .cezooSittingImage{ right:3px; }
 
 .cezooModeBtn[data-mode="cezoo"] span{
   font-family:"Bungee",sans-serif;
@@ -6792,9 +6795,11 @@ body[data-cezoo-mode="special"] #topSection{
   .cezooSittingImage{
     width:38px;
     height:38px;
-    right:8px;
-    bottom:28px;
+    bottom:25px;
   }
+  .cezooModeBtn[data-mode="cezoo"] .cezooSittingImage{ right:2px; }
+  .cezooModeBtn[data-mode="food"] .cezooSittingImage{ right:7px; }
+  .cezooModeBtn[data-mode="special"] .cezooSittingImage{ right:0; }
   .cezooModeBtn[data-mode="food"] span{font-size:25px;}
   .cezooModeBtn[data-mode="special"] span{font-size:22px;}
 }
@@ -19375,6 +19380,7 @@ setInterval(() => {
   const buttons = Array.from(document.querySelectorAll(".cezooModeBtn"));
   const foodPage = document.getElementById("cezooFoodPage");
   const specialPage = document.getElementById("cezooSpecialPage");
+  const sittingImage = document.querySelector(".cezooSittingImage");
 
   let cezooCategoryColor =
     (topSection && getComputedStyle(topSection).backgroundColor) ||
@@ -19397,10 +19403,18 @@ setInterval(() => {
 
     document.body.setAttribute("data-cezoo-mode", mode);
 
+    let activeButton = null;
     buttons.forEach((button) => {
       const active = button.dataset.mode === mode;
       button.setAttribute("aria-selected", active ? "true" : "false");
+      if(active) activeButton = button;
     });
+
+    /* Move the same PNG to the selected word:
+       CEZOO -> last O, FOOD -> D, SPECIAL -> L */
+    if(sittingImage && activeButton && sittingImage.parentElement !== activeButton){
+      activeButton.appendChild(sittingImage);
+    }
 
     if(foodPage) foodPage.setAttribute("aria-hidden", mode === "food" ? "false" : "true");
     if(specialPage) specialPage.setAttribute("aria-hidden", mode === "special" ? "false" : "true");
