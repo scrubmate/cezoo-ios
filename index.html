@@ -6708,7 +6708,7 @@ body.location-page-open{ overflow:hidden !important; }
   height:42px;
   object-fit:contain;
   left:50%;
-  bottom:58%;
+  bottom:49%;
   transform:translateX(-42%);
   z-index:9999;
   pointer-events:none;
@@ -6810,11 +6810,61 @@ body[data-cezoo-mode="special"] #topSection{
   }
   .cezooSittingImage{
     left:50%;
-    bottom:58%;
+    bottom:49%;
     transform:translateX(-42%);
   }
   .cezooModeBtn[data-mode="food"] span{font-size:25px;}
   .cezooModeBtn[data-mode="special"] span{font-size:22px;}
+}
+
+
+/* Tiny lightweight decorations on the two inactive services.
+   Only two symbols are animated, so tab switching stays smooth. */
+.cezooModeBtn::before,
+.cezooModeBtn::after{
+  position:absolute;
+  pointer-events:none;
+  z-index:40;
+  opacity:0;
+  line-height:1;
+  will-change:transform,opacity;
+}
+
+.cezooModeBtn::before{
+  content:"♥";
+  left:10px;
+  top:8px;
+  font-size:11px;
+  color:#ff5b9a;
+}
+
+.cezooModeBtn::after{
+  content:"🎈";
+  right:9px;
+  top:7px;
+  font-size:12px;
+}
+
+body[data-cezoo-mode="cezoo"] .cezooModeBtn:not([data-mode="cezoo"])::before,
+body[data-cezoo-mode="cezoo"] .cezooModeBtn:not([data-mode="cezoo"])::after,
+body[data-cezoo-mode="food"] .cezooModeBtn:not([data-mode="food"])::before,
+body[data-cezoo-mode="food"] .cezooModeBtn:not([data-mode="food"])::after,
+body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"])::before,
+body[data-cezoo-mode="special"] .cezooModeBtn:not([data-mode="special"])::after{
+  opacity:.9;
+  animation:cezooMiniFloat 1.8s ease-in-out infinite alternate;
+}
+
+.cezooModeBtn::after{ animation-delay:.35s !important; }
+
+@keyframes cezooMiniFloat{
+  from{ transform:translate3d(0,0,0) scale(.95); }
+  to{ transform:translate3d(0,-3px,0) scale(1.05); }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .cezooModeBtn::before,
+  .cezooModeBtn::after{ animation:none !important; }
 }
 
 
@@ -19450,16 +19500,18 @@ setInterval(() => {
   }
 
   function playModeCracker(button, mode){
-    if(!button || (mode !== "food" && mode !== "special")) return;
+    if(!button || !["cezoo","food","special"].includes(mode)) return;
 
     const rect = button.getBoundingClientRect();
     const burst = document.createElement("div");
     burst.className = "cezooCrackerBurst";
     burst.style.transform = `translate3d(${rect.left + rect.width / 2}px,${rect.top + rect.height * .42}px,0)`;
 
-    const colors = mode === "food"
-      ? ["#f06a18", "#ff9a3c", "#ffd166", "#ffffff"]
-      : ["#d92e7f", "#ff77b7", "#ffd1e7", "#ffffff"];
+    const colors = mode === "cezoo"
+      ? ["#0c8f43", "#4ade80", "#bbf7d0", "#ffffff"]
+      : mode === "food"
+        ? ["#f06a18", "#ff9a3c", "#ffd166", "#ffffff"]
+        : ["#d92e7f", "#ff77b7", "#ffd1e7", "#ffffff"];
 
     const fragment = document.createDocumentFragment();
     const pieces = 10;
